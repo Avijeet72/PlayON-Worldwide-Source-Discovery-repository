@@ -18,8 +18,6 @@ MAX_FILE_BYTES = 2_000_000
 MAX_NEW_STREAMS_PER_RUN = 20000
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": UA, "Accept": "application/vnd.github+json"})
-if os.getenv("GITHUB_TOKEN"):
-    SESSION.headers["Authorization"] = "Bearer " + os.getenv("GITHUB_TOKEN")
 
 COUNTRY_TERMS = [
  "Bangladesh IPTV","Bangladesh M3U","Bangla TV playlist","BDIX IPTV",
@@ -54,7 +52,8 @@ def save(name,obj):
 
 def get_json(url,params=None):
  try:
-  r=SESSION.get(url,params=params,timeout=TIMEOUT)
+  headers={"Authorization":"Bearer "+os.getenv("GITHUB_TOKEN")} if urlparse(url).hostname=="api.github.com" and os.getenv("GITHUB_TOKEN") else None
+  r=SESSION.get(url,params=params,headers=headers,timeout=TIMEOUT)
   if r.status_code in (403,429):
    print("Rate/permission limit",r.status_code,r.url); return None
   r.raise_for_status(); return r.json()
