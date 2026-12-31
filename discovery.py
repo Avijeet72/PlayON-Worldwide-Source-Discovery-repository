@@ -13,7 +13,7 @@ DATA = ROOT / "data"
 UA = "PlayON-Worldwide-Discovery/2.0"
 TIMEOUT = 18
 MAX_NEW_STREAMS = 30000
-MAX_REPOS_TO_SCAN = 80
+MAX_REPOS_TO_SCAN = 40
 MAX_FILES_PER_REPO = 300
 MAX_FILE_BYTES = 2_000_000
 SEED_CONFIG = "https://raw.githubusercontent.com/Avijeet72/my-playlist/main/playon-sources.json"
@@ -34,6 +34,7 @@ STOP = set("the and for with from playlist playlists repository repositories sou
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept": "application/vnd.github+json"})
 LAST_CALL = {}
+BLOCKED_HOSTS = {}
 
 def now():
  return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
@@ -52,6 +53,8 @@ def save(name, obj):
 
 def request(url, params=None, raw=False):
  host=urlparse(url).hostname or ""
+ if host in BLOCKED_HOSTS:
+  return None
  search=host=="api.github.com" and "/search/" in url
  gap=2.2 if search else (0.4 if host in ("api.github.com","gitlab.com","codeberg.org","api.bitbucket.org") else 0.25)
  for attempt in range(4):
@@ -71,15 +74,22 @@ def request(url, params=None, raw=False):
    LAST_CALL[host]=time.monotonic()
    if r.status_code in (403,429):
     body=(r.text or "")[:300].replace("\n"," ")
-    retry=r.headers.get("Retry-After"); reset=r.headers.get("X-RateLimit-Reset")
-    if retry: delay=min(300,int(retry))
-    elif r.headers.get("X-RateLimit-Remaining")=="0" and reset: delay=max(5,min(600,int(reset)-int(time.time())+2))
-    elif r.status_code==429 or "secondary rate limit" in body.lower() or "abuse detection" in body.lower(): delay=min(180,45*(attempt+1))
+    # Do not burn the entire Actions runtime sleeping on a host-wide API limit.
+    # Pause this host for the rest of this run; the next scheduled run retries it.
+    if r.status_code==403 and not (
+      r.headers.get("X-RateLimit-Remaining")=="0" or
+      "secondary rate limit" in body.lower() or
+      "abuse detection" in body.lower()
+    ):
+     print("ACCESS_DENIED",host,"403_not_confirmed_rate_limit",body)
     else:
-     print("ACCESS_DENIED",host,"403_not_confirmed_rate_limit",body); return None
-    print("RATE_LIMIT",host,r.status_code,"retry_seconds",delay)
-    if attempt==3: return None
-    time.sleep(delay); continue
+     print("RATE_LIMIT_HOST_PAUSED",host,r.status_code,"retry_next_workflow_run")
+    BLOCKED_HOSTS[host]="rate_or_permission_limit"
+    return None
+   if r.status_code==404 and host=="api.bitbucket.org":
+    print("BITBUCKET_API_404_HOST_PAUSED","endpoint_unavailable")
+    BLOCKED_HOSTS[host]="endpoint_404"
+    return None
    r.raise_for_status()
    if raw:
     chunks=[]; size=0
