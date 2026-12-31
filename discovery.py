@@ -51,15 +51,43 @@ def save(name,obj):
  tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  tmp.replace(p)
 
+HOST_LAST_CALL = {}
+
 def get_json(url,params=None):
- try:
-  headers={"Authorization":"Bearer "+os.getenv("GITHUB_TOKEN")} if urlparse(url).hostname=="api.github.com" and os.getenv("GITHUB_TOKEN") else None
-  r=SESSION.get(url,params=params,headers=headers,timeout=TIMEOUT)
-  if r.status_code in (403,429):
-   print("Rate/permission limit",r.status_code,r.url); return None
-  r.raise_for_status(); return r.json()
- except Exception as e:
-  print("GET failed",url,str(e)[:200]); return None
+ host=urlparse(url).hostname or ""
+ search_call=(host=="api.github.com" and "/search/" in url)
+ min_gap=2.15 if search_call else (0.35 if host in ("api.github.com","gitlab.com","codeberg.org","api.bitbucket.org") else 0.5)
+ for attempt in range(4):
+  try:
+   elapsed=time.monotonic()-HOST_LAST_CALL.get(host,0)
+   if elapsed<min_gap: time.sleep(min_gap-elapsed)
+   headers={"Authorization":"Bearer "+os.getenv("GITHUB_TOKEN")} if host=="api.github.com" and os.getenv("GITHUB_TOKEN") else None
+   r=SESSION.get(url,params=params,headers=headers,timeout=TIMEOUT)
+   HOST_LAST_CALL[host]=time.monotonic()
+   if r.status_code in (403,429):
+    body=(r.text or "")[:500].replace("\\n"," ")
+    retry=r.headers.get("Retry-After")
+    reset=r.headers.get("X-RateLimit-Reset")
+    remaining=r.headers.get("X-RateLimit-Remaining")
+    if retry:
+     wait=min(300,int(retry))
+    elif remaining=="0" and reset:
+     wait=max(5,min(900,int(reset)-int(time.time())+2))
+    elif r.status_code==429 or "secondary rate limit" in body.lower() or "abuse detection" in body.lower():
+     wait=min(300,60*(attempt+1))
+    else:
+     print("HTTP 403 (not confirmed as rate limit):",host,body)
+     return None
+    print("Rate limited:",host,"HTTP",r.status_code,"waiting",wait,"seconds")
+    if attempt==3: return None
+    time.sleep(wait)
+    continue
+   r.raise_for_status()
+   return r.json()
+  except Exception as e:
+   print("GET failed",url,str(e)[:200])
+   if attempt<3: time.sleep(min(30,2**attempt))
+ return None
 
 def add_repo(store,host,full,url,branch,description="",hint=""):
  key=host+":"+full.lower()
