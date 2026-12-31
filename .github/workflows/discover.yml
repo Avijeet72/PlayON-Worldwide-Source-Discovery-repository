@@ -1,6 +1,11 @@
 name: Worldwide Source Discovery
 
 on:
+  push:
+    paths:
+      - 'discovery.py'
+      - '.github/workflows/discover.yml'
+      - 'requirements.txt'
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
