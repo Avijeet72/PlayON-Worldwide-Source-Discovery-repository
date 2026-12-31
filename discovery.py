@@ -1,184 +1,228 @@
 #!/usr/bin/env python3
-"""Public multi-forge IPTV playlist discovery. All extracted streams stay unverified."""
-# Engine build: 2027-01-01; discovery changes trigger the scheduled workflow.
+"""PlayON adaptive public source discovery. New streams remain unverified."""
 from __future__ import annotations
-import hashlib, json, os, re, time
+import hashlib, ipaddress, json, os, re, time
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urlparse, parse_qsl
-import ipaddress
 import requests
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-UA = "PlayON-Worldwide-Source-Discovery/1.0"
-TIMEOUT = 20
-MAX_REPOS_PER_QUERY = 60
-MAX_FILES_PER_REPO = 250
+UA = "PlayON-Worldwide-Discovery/2.0"
+TIMEOUT = 18
+MAX_NEW_STREAMS = 30000
+MAX_REPOS_TO_SCAN = 80
+MAX_FILES_PER_REPO = 300
 MAX_FILE_BYTES = 2_000_000
-MAX_NEW_STREAMS_PER_RUN = 20000
-SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": UA, "Accept": "application/vnd.github+json"})
-
-COUNTRY_TERMS = [
- "Bangladesh IPTV","Bangladesh M3U","Bangla TV playlist","BDIX IPTV",
- "India IPTV","Indian TV M3U","India live TV playlist","United States IPTV",
- "USA TV M3U","United Kingdom IPTV","UK TV playlist","Canada IPTV",
- "Australia IPTV","UAE IPTV","Saudi Arabia IPTV","Germany IPTV","France IPTV",
- "Italy IPTV","Spain IPTV","Japan IPTV","South Korea IPTV","Indonesia IPTV",
- "Malaysia IPTV","Pakistan IPTV","Nepal IPTV","Sri Lanka IPTV","Africa IPTV",
- "Latin America IPTV","worldwide IPTV playlist","public M3U playlist",
- "live TV m3u8 repository","iptv playlist","m3u8 channels"
+SEED_CONFIG = "https://raw.githubusercontent.com/Avijeet72/my-playlist/main/playon-sources.json"
+BASE_TERMS = [
+ "iptv playlist", "public m3u", "live tv m3u8", "tv channels playlist",
+ "Bangladesh IPTV", "Bangla TV playlist", "India IPTV", "Indian TV playlist",
+ "USA IPTV", "UK IPTV", "Canada IPTV", "Australia IPTV", "UAE IPTV",
+ "Germany IPTV", "France IPTV", "Japan IPTV", "South Korea IPTV",
+ "Indonesia IPTV", "Malaysia IPTV", "Pakistan IPTV", "Nepal IPTV",
+ "Sri Lanka IPTV", "Africa IPTV", "Latin America IPTV", "worldwide tv playlist"
 ]
-PLAYLIST_EXT = (".m3u",".m3u8",".txt",".json")
-ADULT_WORDS = re.compile(r"\b(adult|xxx|porn|hentai|erotic|18\+|18plus|nsfw)\b", re.I)
-SECRET_WORDS = re.compile(r"(token|auth|apikey|api_key|password|passwd|secret|session|cookie|signature|sig)", re.I)
-URL_RE = re.compile(r"""https?://[^\s<>"']+""", re.I)
+PLAYLIST_EXT = (".m3u", ".m3u8", ".json", ".txt", ".yaml", ".yml")
+DOC_EXT = (".md", ".rst")
+ADULT = re.compile(r"\b(adult|xxx|porn|hentai|erotic|18\+|18plus|nsfw)\b", re.I)
+SECRET_KEY = re.compile(r"(token|auth|apikey|api_key|password|passwd|secret|session|cookie|signature|^sig$)", re.I)
+URL_RE = re.compile(r"https?://[^\s<>\x22']+", re.I)
+STOP = set("the and for with from playlist playlists repository repositories source sources channel channels live public github gitlab codeberg bitbucket iptv m3u m3u8 tv json raw main master branch update updated auto".split())
+S = requests.Session()
+S.headers.update({"User-Agent": UA, "Accept": "application/vnd.github+json"})
+LAST_CALL = {}
 
 def now():
  return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
-def load(name,key):
+def load(name, key):
  try:
-  obj=json.loads((DATA/name).read_text(encoding="utf-8"))
-  if isinstance(obj.get(key),list): return obj
+  x=json.loads((DATA/name).read_text(encoding="utf-8"))
+  if isinstance(x.get(key),list): return x
  except Exception: pass
- return {"schema_version":1,key:[]}
+ return {"schema_version":2,key:[]}
 
-def save(name,obj):
+def save(name, obj):
  DATA.mkdir(parents=True,exist_ok=True)
- p=DATA/name; tmp=p.with_suffix(".tmp")
- tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- tmp.replace(p)
+ p=DATA/name; t=p.with_suffix(".tmp")
+ t.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8"); t.replace(p)
 
-HOST_LAST_CALL = {}
-
-def get_json(url,params=None):
+def request(url, params=None, raw=False):
  host=urlparse(url).hostname or ""
- search_call=(host=="api.github.com" and "/search/" in url)
- min_gap=2.15 if search_call else (0.35 if host in ("api.github.com","gitlab.com","codeberg.org","api.bitbucket.org") else 0.5)
+ search=host=="api.github.com" and "/search/" in url
+ gap=2.2 if search else (0.4 if host in ("api.github.com","gitlab.com","codeberg.org","api.bitbucket.org") else 0.25)
  for attempt in range(4):
+  wait=gap-(time.monotonic()-LAST_CALL.get(host,0))
+  if wait>0: time.sleep(wait)
+  headers={}
+  if host=="api.github.com" and os.getenv("GITHUB_TOKEN"):
+   headers["Authorization"]="Bearer "+os.environ["GITHUB_TOKEN"]
+  if host=="gitlab.com" and os.getenv("GITLAB_TOKEN"):
+   headers["PRIVATE-TOKEN"]=os.environ["GITLAB_TOKEN"]
+  if host=="api.bitbucket.org" and os.getenv("BITBUCKET_USERNAME") and os.getenv("BITBUCKET_APP_PASSWORD"):
+   import base64
+   v=os.environ["BITBUCKET_USERNAME"]+":"+os.environ["BITBUCKET_APP_PASSWORD"]
+   headers["Authorization"]="Basic "+base64.b64encode(v.encode()).decode()
   try:
-   elapsed=time.monotonic()-HOST_LAST_CALL.get(host,0)
-   if elapsed<min_gap: time.sleep(min_gap-elapsed)
-   headers={"Authorization":"Bearer "+os.getenv("GITHUB_TOKEN")} if host=="api.github.com" and os.getenv("GITHUB_TOKEN") else None
-   r=SESSION.get(url,params=params,headers=headers,timeout=TIMEOUT)
-   HOST_LAST_CALL[host]=time.monotonic()
+   r=S.get(url,params=params,headers=headers,timeout=TIMEOUT,stream=raw)
+   LAST_CALL[host]=time.monotonic()
    if r.status_code in (403,429):
-    body=(r.text or "")[:500].replace("\\n"," ")
-    retry=r.headers.get("Retry-After")
-    reset=r.headers.get("X-RateLimit-Reset")
-    remaining=r.headers.get("X-RateLimit-Remaining")
-    if retry:
-     wait=min(300,int(retry))
-    elif remaining=="0" and reset:
-     wait=max(5,min(900,int(reset)-int(time.time())+2))
-    elif r.status_code==429 or "secondary rate limit" in body.lower() or "abuse detection" in body.lower():
-     wait=min(300,60*(attempt+1))
+    body=(r.text or "")[:300].replace("\n"," ")
+    retry=r.headers.get("Retry-After"); reset=r.headers.get("X-RateLimit-Reset")
+    if retry: delay=min(300,int(retry))
+    elif r.headers.get("X-RateLimit-Remaining")=="0" and reset: delay=max(5,min(600,int(reset)-int(time.time())+2))
+    elif r.status_code==429 or "secondary rate limit" in body.lower() or "abuse detection" in body.lower(): delay=min(180,45*(attempt+1))
     else:
-     print("HTTP 403 (not confirmed as rate limit):",host,body)
-     return None
-    print("Rate limited:",host,"HTTP",r.status_code,"waiting",wait,"seconds")
+     print("ACCESS_DENIED",host,"403_not_confirmed_rate_limit",body); return None
+    print("RATE_LIMIT",host,r.status_code,"retry_seconds",delay)
     if attempt==3: return None
-    time.sleep(wait)
-    continue
+    time.sleep(delay); continue
    r.raise_for_status()
+   if raw:
+    chunks=[]; size=0
+    for c in r.iter_content(65536):
+     size+=len(c)
+     if size>MAX_FILE_BYTES: return None
+     chunks.append(c)
+    return b"".join(chunks).decode("utf-8",errors="replace")
    return r.json()
   except Exception as e:
-   print("GET failed",url,str(e)[:200])
-   if attempt<3: time.sleep(min(30,2**attempt))
+   print("REQUEST_FAILED",host,str(e)[:180])
+   if attempt<3: time.sleep(min(20,2**attempt))
  return None
 
-def add_repo(store,host,full,url,branch,description="",hint=""):
- key=host+":"+full.lower()
- item=store["_index"].get(key)
- if item is None:
+def add_repo(store, host, full, url, branch, description="", hint="", seed=False):
+ full=(full or "").strip()
+ if not full: return
+ key=host+":"+full.lower(); idx=store["_index"].get(key)
+ if idx is None:
   obj={"id":key,"host":host,"full_name":full,"url":url,"default_branch":branch or "main",
-       "description":(description or "")[:500],"country_hint":hint,
+       "description":(description or "")[:500],"country_hint":hint,"seed_source":bool(seed),
        "first_seen":now(),"last_seen":now(),"scan_status":"discovered"}
-  store["repositories"].append(obj); store["_index"][key]=len(store["repositories"])-1
+  store["_index"][key]=len(store["repositories"]); store["repositories"].append(obj)
  else:
-  obj=store["repositories"][item]; obj["last_seen"]=now()
+  obj=store["repositories"][idx]; obj["last_seen"]=now()
   if branch: obj["default_branch"]=branch
   if description: obj["description"]=description[:500]
+  obj["seed_source"]=obj.get("seed_source",False) or bool(seed)
  return store["repositories"][store["_index"][key]]
 
-def discover_github(s):
- for term in COUNTRY_TERMS:
-  for page in (1,2):
-   d=get_json("https://api.github.com/search/repositories",{"q":term+" in:name,description,readme","sort":"updated","order":"desc","per_page":30,"page":page})
-   if not d: break
-   for x in d.get("items",[]):
-    if x.get("full_name"):
-     add_repo(s,"github",x["full_name"],x.get("html_url",""),x.get("default_branch","main"),x.get("description",""),term)
-   if page*30>=min(d.get("total_count",0),MAX_REPOS_PER_QUERY): break
-   time.sleep(.15)
+def add_seed_repositories(rs):
+ cfg=request(SEED_CONFIG)
+ if not isinstance(cfg,dict):
+  print("SEED_CONFIG_UNAVAILABLE"); return
+ count=0
+ for x in cfg.get("repository_sources",[]):
+  if not isinstance(x,dict): continue
+  owner=x.get("owner",""); name=x.get("repo",""); host="github"
+  if owner and name:
+   add_repo(rs,host,owner+"/"+name,"https://github.com/"+owner+"/"+name,x.get("branch","main"),hint="playon_seed",seed=True); count+=1
+ for x in cfg.get("playlists",[]):
+  u=x.get("source_url","")
+  p=urlparse(u)
+  m=re.search(r"(?:raw\.githubusercontent\.com|github\.com)/([^/]+)/([^/]+)",p.netloc+"/"+p.path)
+  if m:
+   owner,repo=m.group(1),m.group(2)
+   branch="main"
+   parts=p.path.strip("/").split("/")
+   if p.netloc=="raw.githubusercontent.com" and len(parts)>2: branch=parts[2]
+   add_repo(rs,"github",owner+"/"+repo,"https://github.com/"+owner+"/"+repo,branch,hint="playon_playlist_seed",seed=True); count+=1
+ print("PLAYON_SEEDS_IMPORTED",count)
 
-def discover_gitlab(s):
- for term in COUNTRY_TERMS:
-  for page in (1,2):
-   d=get_json("https://gitlab.com/api/v4/projects",{"search":term,"visibility":"public","simple":"true","order_by":"last_activity_at","per_page":30,"page":page})
-   if not isinstance(d,list) or not d: break
-   for x in d:
-    if x.get("path_with_namespace"):
-     add_repo(s,"gitlab",x["path_with_namespace"],x.get("web_url",""),x.get("default_branch") or "main",x.get("description",""),term)
-   time.sleep(.15)
-
-def discover_codeberg(s):
- for term in COUNTRY_TERMS:
-  d=get_json("https://codeberg.org/api/v1/repos/search",{"q":term,"limit":50,"page":1})
-  if d:
-   for x in d.get("data",[]):
-    if x.get("full_name"):
-     add_repo(s,"codeberg",x["full_name"],x.get("html_url",""),x.get("default_branch") or "main",x.get("description",""),term)
-  time.sleep(.15)
-
-def discover_bitbucket(s):
- for term in COUNTRY_TERMS:
-  d=get_json("https://api.bitbucket.org/2.0/repositories",{"q":'name~"'+term+'" OR description~"'+term+'"',"pagelen":30,"sort":"-updated_on"})
-  if d:
-   for x in d.get("values",[]):
-    full=(x.get("full_name") or "").strip()
-    if full:
-     add_repo(s,"bitbucket",full,x.get("links",{}).get("html",{}).get("href",""),(x.get("mainbranch") or {}).get("name","main"),x.get("description",""),term)
-  time.sleep(.15)
-
-def list_files(repo):
- host=repo["host"]; full=repo["full_name"]; branch=repo.get("default_branch") or "main"
+def words(*values):
  out=[]
+ for v in values:
+  if not isinstance(v,str): continue
+  for w in re.findall(r"[a-zA-Z][a-zA-Z0-9_-]{2,}",v.lower()):
+   if w not in STOP and not w.isdigit() and w not in out: out.append(w)
+ return out
+
+def learn_terms(rs, fs, ss):
+ counts=Counter()
+ for r in rs["repositories"]:
+  counts.update(words(r.get("full_name",""),r.get("description",""),r.get("country_hint","")))
+ for f in fs["playlist_files"]:
+  counts.update(words(f.get("path","")))
+ for st in ss["streams"][-5000:]:
+  counts.update(words(st.get("extinf","")))
+ learned=[w for w,n in counts.most_common(35) if n>=2]
+ # Keep useful multiword queries; combine learned tokens with domain terms.
+ terms=list(BASE_TERMS)
+ for w in learned:
+  if len(terms)>=45: break
+  if w not in ("http","https","www","com"): terms.append(w+" IPTV")
+ return terms, learned
+
+def discover_github(rs, terms):
+ used=0
+ for term in terms[:18]:
+  d=request("https://api.github.com/search/repositories",{"q":term+" in:name,description,readme","sort":"updated","order":"desc","per_page":30,"page":1})
+  used+=1
+  if not isinstance(d,dict): continue
+  for x in d.get("items",[]):
+   add_repo(rs,"github",x.get("full_name",""),x.get("html_url",""),x.get("default_branch","main"),x.get("description",""),term)
+ print("GITHUB_SEARCH_QUERIES",used)
+
+def discover_gitlab(rs, terms):
+ for term in terms[:24]:
+  d=request("https://gitlab.com/api/v4/projects",{"search":term,"visibility":"public","simple":"true","order_by":"last_activity_at","per_page":30,"page":1})
+  if isinstance(d,list):
+   for x in d: add_repo(rs,"gitlab",x.get("path_with_namespace",""),x.get("web_url",""),x.get("default_branch") or "main",x.get("description",""),term)
+
+def discover_codeberg(rs, terms):
+ for term in terms[:20]:
+  d=request("https://codeberg.org/api/v1/repos/search",{"q":term,"limit":30,"page":1})
+  if isinstance(d,dict):
+   for x in d.get("data",[]): add_repo(rs,"codeberg",x.get("full_name",""),x.get("html_url",""),x.get("default_branch") or "main",x.get("description",""),term)
+
+def discover_bitbucket(rs, terms):
+ for term in terms[:12]:
+  q='name~"'+term.replace('"',"")+'" OR description~"'+term.replace('"',"")+'"'
+  d=request("https://api.bitbucket.org/2.0/repositories",{"q":q,"pagelen":30,"sort":"-updated_on"})
+  if isinstance(d,dict):
+   for x in d.get("values",[]):
+    add_repo(rs,"bitbucket",x.get("full_name",""),x.get("links",{}).get("html",{}).get("href",""),(x.get("mainbranch") or {}).get("name","main"),x.get("description",""),term)
+
+def tree_files(repo):
+ host=repo["host"]; full=repo["full_name"]; branch=repo.get("default_branch") or "main"; out=[]
  if host=="github":
   owner,name=full.split("/",1); b=quote(branch,safe="")
-  d=get_json("https://api.github.com/repos/"+owner+"/"+name+"/git/trees/"+b,{"recursive":"1"})
-  if d:
-   for x in d.get("tree",[]):
-    p=x.get("path","")
-    if x.get("type")=="blob" and p.lower().endswith(PLAYLIST_EXT):
-     out.append({"path":p,"url":"https://raw.githubusercontent.com/"+owner+"/"+name+"/"+b+"/"+quote(p,safe="/")})
+  d=request("https://api.github.com/repos/"+owner+"/"+name+"/git/trees/"+b,{"recursive":"1"})
+  entries=d.get("tree",[]) if isinstance(d,dict) else []
+  for x in entries:
+   p=x.get("path",""); typ=x.get("type")
+   if typ=="blob" and p.lower().endswith(PLAYLIST_EXT+DOC_EXT): out.append({"path":p,"url":"https://raw.githubusercontent.com/"+owner+"/"+name+"/"+b+"/"+quote(p,safe="/")})
  elif host=="gitlab":
-  proj=quote(full,safe=""); b=quote(branch,safe="")
-  for page in range(1,6):
-   d=get_json("https://gitlab.com/api/v4/projects/"+proj+"/repository/tree",{"ref":branch,"recursive":"true","per_page":100,"page":page})
+  proj=quote(full,safe="")
+  for page in range(1,8):
+   d=request("https://gitlab.com/api/v4/projects/"+proj+"/repository/tree",{"ref":branch,"recursive":"true","per_page":100,"page":page})
    if not isinstance(d,list) or not d: break
    for x in d:
     p=x.get("path","")
-    if x.get("type")=="blob" and p.lower().endswith(PLAYLIST_EXT):
-     out.append({"path":p,"url":"https://gitlab.com/"+full+"/-/raw/"+b+"/"+quote(p,safe="/")})
+    if x.get("type")=="blob" and p.lower().endswith(PLAYLIST_EXT+DOC_EXT):
+     out.append({"path":p,"url":"https://gitlab.com/"+full+"/-/raw/"+quote(branch,safe="")+"/"+quote(p,safe="/")})
  elif host=="codeberg":
   owner,name=full.split("/",1); b=quote(branch,safe="")
-  d=get_json("https://codeberg.org/api/v1/repos/"+owner+"/"+name+"/git/trees/"+b,{"recursive":"true"})
-  if d:
-   for x in d.get("tree",[]):
-    p=x.get("path","")
-    if x.get("type")=="blob" and p.lower().endswith(PLAYLIST_EXT):
-     out.append({"path":p,"url":"https://codeberg.org/"+owner+"/"+name+"/raw/branch/"+b+"/"+quote(p,safe="/")})
+  d=request("https://codeberg.org/api/v1/repos/"+owner+"/"+name+"/git/trees/"+b,{"recursive":"true"})
+  for x in (d.get("tree",[]) if isinstance(d,dict) else []):
+   p=x.get("path","")
+   if x.get("type")=="blob" and p.lower().endswith(PLAYLIST_EXT+DOC_EXT):
+    out.append({"path":p,"url":"https://codeberg.org/"+owner+"/"+name+"/raw/branch/"+b+"/"+quote(p,safe="/")})
  elif host=="bitbucket":
   workspace,slug=full.split("/",1); b=quote(branch,safe="")
-  d=get_json("https://api.bitbucket.org/2.0/repositories/"+workspace+"/"+slug+"/src/"+b+"/",{"pagelen":100})
-  if d:
+  next_url="https://api.bitbucket.org/2.0/repositories/"+workspace+"/"+slug+"/src/"+b+"/"
+  for _ in range(8):
+   d=request(next_url,{"pagelen":100} if "?" not in next_url else None)
+   if not isinstance(d,dict): break
    for x in d.get("values",[]):
     p=x.get("path","")
-    if x.get("type")=="commit_file" and p.lower().endswith(PLAYLIST_EXT):
+    if x.get("type")=="commit_file" and p.lower().endswith(PLAYLIST_EXT+DOC_EXT):
      out.append({"path":p,"url":"https://bitbucket.org/"+workspace+"/"+slug+"/raw/"+b+"/"+quote(p,safe="/")})
+   next_url=d.get("next")
+   if not next_url: break
  return out[:MAX_FILES_PER_REPO]
 
 def safe_url(u):
@@ -186,58 +230,53 @@ def safe_url(u):
  try:
   p=urlparse(u)
   if p.scheme not in ("http","https") or not p.hostname or p.username or p.password: return False,"invalid_or_credentials"
-  host=p.hostname.lower()
-  if host=="localhost" or host.endswith(".local"): return False,"local_host"
+  h=p.hostname.lower()
+  if h=="localhost" or h.endswith(".local"): return False,"local_host"
   try:
-   ip=ipaddress.ip_address(host)
+   ip=ipaddress.ip_address(h)
    if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved: return False,"private_ip"
   except ValueError: pass
   if len(u)>4096: return False,"url_too_long"
-  if any(SECRET_WORDS.search(k) for k,v in parse_qsl(p.query,keep_blank_values=True)): return False,"secret_parameter"
+  if any(SECRET_KEY.search(k) for k,v in parse_qsl(p.query,keep_blank_values=True)): return False,"secret_parameter"
   if re.search(r"(token|auth|sig|signature|expires|exp)=.{8,}",p.query,re.I): return False,"possibly_ephemeral"
   return True,""
  except Exception: return False,"malformed_url"
 
 def redact(u):
- p=urlparse(u)
- return p.scheme+"://"+p.netloc+p.path+("? [REDACTED]" if p.query else "")
+ p=urlparse(u); return p.scheme+"://"+p.netloc+p.path+("? [REDACTED]" if p.query else "")
 
-def fetch_text(url):
- try:
-  r=SESSION.get(url,timeout=TIMEOUT,stream=True); r.raise_for_status()
-  chunks=[]; size=0
-  for c in r.iter_content(65536):
-   size+=len(c)
-   if size>2_000_000: return None
-   chunks.append(c)
-  return b"".join(chunks).decode("utf-8",errors="replace")
- except Exception as e:
-  print("File fetch failed",url,str(e)[:160]); return None
+def add_keyword(store, value, source):
+ for w in words(value):
+  if w in ("http","https","www","com"): continue
+  store["_counts"][w]+=1
+  store["_examples"].setdefault(w,[])
+  if source not in store["_examples"][w] and len(store["_examples"][w])<5: store["_examples"][w].append(source)
 
-def scan(repo,f,fs,ss,qs):
+def scan(repo, f, fs, ss, qs, ks):
  path=f["path"]; fid=hashlib.sha256((repo["id"]+":"+path).encode()).hexdigest()
  obj={"id":fid,"repository_id":repo["id"],"host":repo["host"],"repository":repo["full_name"],"path":path,"url":f["url"],"last_seen":now(),"status":"indexed"}
  if fid in fs["_index"]: fs["playlist_files"][fs["_index"][fid]].update(obj)
  else: fs["_index"][fid]=len(fs["playlist_files"]); fs["playlist_files"].append(obj)
- if ADULT_WORDS.search(path) or ADULT_WORDS.search(repo["full_name"]):
+ add_keyword(ks,path,repo["full_name"])
+ if ADULT.search(path) or ADULT.search(repo["full_name"]):
   qs["items"].append({"id":fid,"reason":"adult_or_restricted_path","source":obj,"checked_at":now()}); return
- body=fetch_text(f["url"])
+ body=request(f["url"],raw=True)
  if body is None: return
  label=""
  for line in body.splitlines():
   line=line.strip()
-  if line.startswith("#EXTINF"): label=line[:1000]; continue
+  if line.startswith("#EXTINF"): label=line[:1000]; add_keyword(ks,label,repo["full_name"]); continue
   if not line or line.startswith("#"): continue
+  # Also accept URLs embedded in JSON/docs, not just a bare M3U line.
   for raw in URL_RE.findall(line):
    ok,reason=safe_url(raw)
-   if ADULT_WORDS.search(label):
+   if ADULT.search(label+" "+path):
     qs["items"].append({"id":hashlib.sha256(raw.encode()).hexdigest(),"reason":"adult_metadata","url":redact(raw),"repository":repo["full_name"],"file":path,"checked_at":now()}); continue
    if not ok:
     qs["items"].append({"id":hashlib.sha256(raw.encode()).hexdigest(),"reason":reason,"url":redact(raw),"repository":repo["full_name"],"file":path,"checked_at":now()}); continue
    sid=hashlib.sha256(raw.encode()).hexdigest()
-   if sid in ss["_index"]:
-    ss["streams"][ss["_index"][sid]]["last_seen"]=now()
-   elif len(ss["streams"])<20000:
+   if sid in ss["_index"]: ss["streams"][ss["_index"][sid]]["last_seen"]=now()
+   elif len(ss["streams"])<MAX_NEW_STREAMS:
     ss["_index"][sid]=len(ss["streams"])
     ss["streams"].append({"id":sid,"url":raw,"repository_id":repo["id"],"repository":repo["full_name"],"host":repo["host"],"playlist_file":path,"extinf":label,"first_seen":now(),"last_seen":now(),"review_status":"unverified","playback_tested":False,"rights_verified":False,"country_hint":repo.get("country_hint","")})
   label=""
@@ -246,24 +285,30 @@ def main():
  DATA.mkdir(exist_ok=True)
  rs=load("repositories.json","repositories"); fs=load("playlist_files.json","playlist_files")
  ss=load("streams_unverified.json","streams"); qs=load("quarantine.json","items")
- for obj,key in ((rs,"repositories"),(fs,"playlist_files"),(ss,"streams")):
-  obj["_index"]={x["id"]:i for i,x in enumerate(obj[key]) if x.get("id")}
- print("Discovering public repos: GitHub, GitLab, Codeberg, Bitbucket")
- discover_github(rs); discover_gitlab(rs); discover_codeberg(rs); discover_bitbucket(rs)
- repos=sorted(rs["repositories"],key=lambda x:x.get("last_scanned",""))
- print("Known repositories:",len(repos))
+ ks={"schema_version":1,"keywords":[]}
+ for o,k in ((rs,"repositories"),(fs,"playlist_files"),(ss,"streams")):
+  o["_index"]={x["id"]:i for i,x in enumerate(o[k]) if x.get("id")}
+ add_seed_repositories(rs)
+ terms,learned=learn_terms(rs,fs,ss)
+ print("LEARNED_KEYWORDS",",".join(learned[:35]))
+ print("DISCOVERY_TERMS",len(terms))
+ discover_github(rs,terms); discover_gitlab(rs,terms); discover_codeberg(rs,terms); discover_bitbucket(rs,terms)
+ # Oldest/never-scanned first. A capped batch gives every saved repo eventual coverage.
+ repos=sorted(rs["repositories"],key=lambda x:(x.get("last_scanned",""),x.get("first_seen","")))[:MAX_REPOS_TO_SCAN]
+ print("REPOSITORY_DATABASE",len(rs["repositories"]),"SCANNING_THIS_RUN",len(repos))
  for n,repo in enumerate(repos,1):
   try:
-   candidates=list_files(repo)
-   for f in candidates: scan(repo,f,fs,ss,qs)
-   repo["last_scanned"]=now(); repo["scan_status"]="scanned"; repo["playlist_file_count"]=len(candidates)
+   files=tree_files(repo)
+   for f in files: scan(repo,f,fs,ss,qs,ks)
+   repo["last_scanned"]=now(); repo["scan_status"]="scanned"; repo["playlist_file_count"]=len(files); repo.pop("last_error",None)
   except Exception as e:
-   repo["scan_status"]="error"; repo["last_error"]=str(e)[:300]
-  if n%20==0: print("Scanned",n,"/",len(repos))
-  time.sleep(.1)
- for obj in (rs,fs,ss): obj.pop("_index",None)
- save("repositories.json",rs); save("playlist_files.json",fs)
- save("streams_unverified.json",ss); save("quarantine.json",qs)
- print("Complete:",len(rs["repositories"]),"repos;",len(fs["playlist_files"]),"playlist files;",len(ss["streams"]),"unverified candidates;",len(qs["items"]),"quarantine records")
-
+   repo["scan_status"]="error"; repo["last_error"]=str(e)[:250]
+  if n%10==0: print("SCAN_PROGRESS",n,"/",len(repos))
+ # Save learned terms with frequency and example repository provenance.
+ ks["keywords"]=[{"keyword":w,"count":ks["_counts"][w],"examples":ks["_examples"][w]} for w in sorted(ks["_counts"],key=lambda z:ks["_counts"][z],reverse=True)[:500]]
+ for o in (rs,fs,ss): o.pop("_index",None)
+ ks.pop("_counts",None); ks.pop("_examples",None)
+ save("repositories.json",rs); save("playlist_files.json",fs); save("streams_unverified.json",ss); save("quarantine.json",qs); save("learned_keywords.json",ks)
+ print("DISCOVERY_COMPLETE","repositories",len(rs["repositories"]),"playlist_files",len(fs["playlist_files"]),"unverified_streams",len(ss["streams"]),"quarantine",len(qs["items"]),"learned_keywords",len(ks["keywords"]))
+ print("SAFETY: nothing is auto-published to PlayON Active.")
 if __name__=="__main__": main()
