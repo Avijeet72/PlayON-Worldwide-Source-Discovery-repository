@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Public multi-forge IPTV playlist discovery. All extracted streams stay unverified."""
+# Engine build: 2027-01-01; discovery changes trigger the scheduled workflow.
 from __future__ import annotations
 import hashlib, json, os, re, time
 from datetime import datetime, timezone
