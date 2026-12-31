@@ -128,7 +128,8 @@ def add_seed_repositories(rs):
    owner,repo=m.group(1),m.group(2)
    branch="main"
    parts=p.path.strip("/").split("/")
-   if p.netloc=="raw.githubusercontent.com" and len(parts)>2: branch=parts[2]
+   if p.netloc=="raw.githubusercontent.com" and len(parts)>2:
+    branch=parts[4] if len(parts)>4 and parts[2]=="refs" and parts[3]=="heads" else parts[2]
    add_repo(rs,"github",owner+"/"+repo,"https://github.com/"+owner+"/"+repo,branch,hint="playon_playlist_seed",seed=True); count+=1
  print("PLAYON_SEEDS_IMPORTED",count)
 
