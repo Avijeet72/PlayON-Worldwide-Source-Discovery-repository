@@ -13,7 +13,7 @@ DATA = ROOT / "data"
 UA = "PlayON-Worldwide-Discovery/2.0"
 TIMEOUT = 18
 MAX_NEW_STREAMS = 30000
-MAX_REPOS_TO_SCAN = 40
+MAX_REPOS_TO_SCAN = 20
 MAX_FILES_PER_REPO = 300
 MAX_FILE_BYTES = 2_000_000
 SEED_CONFIG = "https://raw.githubusercontent.com/Avijeet72/my-playlist/main/playon-sources.json"
@@ -167,9 +167,16 @@ def learn_terms(rs, fs, ss):
   if w not in ("http","https","www","com"): terms.append(w+" IPTV")
  return terms, learned
 
-def discover_github(rs, terms):
+def rotating_terms(terms, state, key, count):
+ if not terms: return []
+ start=int(state.get(key,0)) % len(terms)
+ chosen=[terms[(start+i)%len(terms)] for i in range(min(count,len(terms)))]
+ state[key]=(start+len(chosen))%len(terms)
+ return chosen
+
+def discover_github(rs, terms, state):
  used=0
- for term in terms[:18]:
+ for term in rotating_terms(terms,state,"github_cursor",5):
   d=request("https://api.github.com/search/repositories",{"q":term+" in:name,description,readme","sort":"updated","order":"desc","per_page":30,"page":1})
   used+=1
   if not isinstance(d,dict): continue
@@ -177,25 +184,34 @@ def discover_github(rs, terms):
    add_repo(rs,"github",x.get("full_name",""),x.get("html_url",""),x.get("default_branch","main"),x.get("description",""),term)
  print("GITHUB_SEARCH_QUERIES",used)
 
-def discover_gitlab(rs, terms):
- for term in terms[:24]:
+def discover_gitlab(rs, terms, state):
+ for term in rotating_terms(terms,state,"gitlab_cursor",5):
   d=request("https://gitlab.com/api/v4/projects",{"search":term,"visibility":"public","simple":"true","order_by":"last_activity_at","per_page":30,"page":1})
   if isinstance(d,list):
    for x in d: add_repo(rs,"gitlab",x.get("path_with_namespace",""),x.get("web_url",""),x.get("default_branch") or "main",x.get("description",""),term)
 
-def discover_codeberg(rs, terms):
- for term in terms[:20]:
+def discover_codeberg(rs, terms, state):
+ for term in rotating_terms(terms,state,"codeberg_cursor",4):
   d=request("https://codeberg.org/api/v1/repos/search",{"q":term,"limit":30,"page":1})
   if isinstance(d,dict):
    for x in d.get("data",[]): add_repo(rs,"codeberg",x.get("full_name",""),x.get("html_url",""),x.get("default_branch") or "main",x.get("description",""),term)
 
-def discover_bitbucket(rs, terms):
- for term in terms[:12]:
-  q='name~"'+term.replace('"',"")+'" OR description~"'+term.replace('"',"")+'"'
-  d=request("https://api.bitbucket.org/2.0/repositories",{"q":q,"pagelen":30,"sort":"-updated_on"})
-  if isinstance(d,dict):
-   for x in d.get("values",[]):
-    add_repo(rs,"bitbucket",x.get("full_name",""),x.get("links",{}).get("html",{}).get("href",""),(x.get("mainbranch") or {}).get("name","main"),x.get("description",""),term)
+def discover_bitbucket(rs, terms, state):
+ # Bitbucket Cloud repository listing is workspace-scoped; global search returns 404.
+ workspaces=sorted({x["full_name"].split("/",1)[0] for x in rs["repositories"]
+                    if x.get("host")=="bitbucket" and "/" in x.get("full_name","")})
+ if not workspaces:
+  print("BITBUCKET_SEARCH_SKIPPED","no_seeded_workspace_global_search_not_supported")
+  return
+ selected=rotating_terms(terms,state,"bitbucket_cursor",2)
+ for workspace in workspaces[:5]:
+  for term in selected:
+   clean=term.replace('"',"")
+   q='name~"'+clean+'" OR description~"'+clean+'"'
+   d=request("https://api.bitbucket.org/2.0/repositories/"+quote(workspace,safe=""),{"q":q,"pagelen":20,"sort":"-updated_on"})
+   if isinstance(d,dict):
+    for x in d.get("values",[]):
+     add_repo(rs,"bitbucket",x.get("full_name",""),x.get("links",{}).get("html",{}).get("href",""),(x.get("mainbranch") or {}).get("name","main"),x.get("description",""),term)
 
 def tree_files(repo):
  host=repo["host"]; full=repo["full_name"]; branch=repo.get("default_branch") or "main"; out=[]
@@ -303,7 +319,11 @@ def main():
  terms,learned=learn_terms(rs,fs,ss)
  print("LEARNED_KEYWORDS",",".join(learned[:35]))
  print("DISCOVERY_TERMS",len(terms))
- discover_github(rs,terms); discover_gitlab(rs,terms); discover_codeberg(rs,terms); discover_bitbucket(rs,terms)
+ state_path=DATA/"search_state.json"
+ try: state=json.loads(state_path.read_text(encoding="utf-8"))
+ except Exception: state={"schema_version":1}
+ discover_github(rs,terms,state); discover_gitlab(rs,terms,state); discover_codeberg(rs,terms,state); discover_bitbucket(rs,terms,state)
+ save("search_state.json",state)
  # Oldest/never-scanned first. A capped batch gives every saved repo eventual coverage.
  repos=sorted(rs["repositories"],key=lambda x:(x.get("last_scanned",""),x.get("first_seen","")))[:MAX_REPOS_TO_SCAN]
  print("REPOSITORY_DATABASE",len(rs["repositories"]),"SCANNING_THIS_RUN",len(repos))
