@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "github_cursor": 5,
-  "gitlab_cursor": 5,
-  "codeberg_cursor": 4
+  "github_cursor": 10,
+  "gitlab_cursor": 10,
+  "codeberg_cursor": 8
 }
