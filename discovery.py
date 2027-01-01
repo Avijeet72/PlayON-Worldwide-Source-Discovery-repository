@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 UA = "PlayON-Worldwide-Discovery/2.0"
 TIMEOUT = 18
-MAX_NEW_STREAMS = 30000
+MAX_NEW_STREAMS_PER_RUN = 5000
+NEW_STREAMS_THIS_RUN = 0
 MAX_REPOS_TO_SCAN = 20
 MAX_FILES_PER_REPO = 300
 MAX_FILE_BYTES = 2_000_000
@@ -279,6 +280,17 @@ def add_keyword(store, value, source):
   store["_examples"].setdefault(w,[])
   if source not in store["_examples"][w] and len(store["_examples"][w])<5: store["_examples"][w].append(source)
 
+def add_quarantine(qs, item):
+ # Keep quarantine deduplicated across repeated repository scans.
+ qid=item.get("id") or hashlib.sha256(json.dumps(item,sort_keys=True).encode()).hexdigest()
+ item["id"]=qid
+ idx=qs["_index"].get(qid)
+ if idx is None:
+  qs["_index"][qid]=len(qs["items"])
+  qs["items"].append(item)
+ else:
+  qs["items"][idx].update(item)
+
 def scan(repo, f, fs, ss, qs, ks):
  path=f["path"]; fid=hashlib.sha256((repo["id"]+":"+path).encode()).hexdigest()
  obj={"id":fid,"repository_id":repo["id"],"host":repo["host"],"repository":repo["full_name"],"path":path,"url":f["url"],"last_seen":now(),"status":"indexed"}
@@ -286,7 +298,7 @@ def scan(repo, f, fs, ss, qs, ks):
  else: fs["_index"][fid]=len(fs["playlist_files"]); fs["playlist_files"].append(obj)
  add_keyword(ks,path,repo["full_name"])
  if ADULT.search(path) or ADULT.search(repo["full_name"]):
-  qs["items"].append({"id":fid,"reason":"adult_or_restricted_path","source":obj,"checked_at":now()}); return
+  add_quarantine(qs,{"id":fid,"reason":"adult_or_restricted_path","source":obj,"checked_at":now()}); return
  body=request(f["url"],raw=True)
  if body is None: return
  label=""
@@ -297,13 +309,15 @@ def scan(repo, f, fs, ss, qs, ks):
   # Also accept URLs embedded in JSON/docs, not just a bare M3U line.
   for raw in URL_RE.findall(line):
    ok,reason=safe_url(raw)
-   if ADULT.search(label+" "+path):
-    qs["items"].append({"id":hashlib.sha256(raw.encode()).hexdigest(),"reason":"adult_metadata","url":redact(raw),"repository":repo["full_name"],"file":path,"checked_at":now()}); continue
+   if ADULT.search(label+" "+path+" "+raw):
+    add_quarantine(qs,{"id":hashlib.sha256(raw.encode()).hexdigest(),"reason":"adult_metadata","url":redact(raw),"repository":repo["full_name"],"file":path,"checked_at":now()}); continue
    if not ok:
-    qs["items"].append({"id":hashlib.sha256(raw.encode()).hexdigest(),"reason":reason,"url":redact(raw),"repository":repo["full_name"],"file":path,"checked_at":now()}); continue
+    add_quarantine(qs,{"id":hashlib.sha256(raw.encode()).hexdigest(),"reason":reason,"url":redact(raw),"repository":repo["full_name"],"file":path,"checked_at":now()}); continue
    sid=hashlib.sha256(raw.encode()).hexdigest()
    if sid in ss["_index"]: ss["streams"][ss["_index"][sid]]["last_seen"]=now()
-   elif len(ss["streams"])<MAX_NEW_STREAMS:
+   elif NEW_STREAMS_THIS_RUN < MAX_NEW_STREAMS_PER_RUN:
+    global NEW_STREAMS_THIS_RUN
+    NEW_STREAMS_THIS_RUN += 1
     ss["_index"][sid]=len(ss["streams"])
     ss["streams"].append({"id":sid,"url":raw,"repository_id":repo["id"],"repository":repo["full_name"],"host":repo["host"],"playlist_file":path,"extinf":label,"first_seen":now(),"last_seen":now(),"review_status":"unverified","playback_tested":False,"rights_verified":False,"country_hint":repo.get("country_hint","")})
   label=""
@@ -313,7 +327,7 @@ def main():
  rs=load("repositories.json","repositories"); fs=load("playlist_files.json","playlist_files")
  ss=load("streams_unverified.json","streams"); qs=load("quarantine.json","items")
  ks={"schema_version":1,"keywords":[],"_counts":Counter(),"_examples":{}}
- for o,k in ((rs,"repositories"),(fs,"playlist_files"),(ss,"streams")):
+ for o,k in ((rs,"repositories"),(fs,"playlist_files"),(ss,"streams"),(qs,"items")):
   o["_index"]={x["id"]:i for i,x in enumerate(o[k]) if x.get("id")}
  add_seed_repositories(rs)
  terms,learned=learn_terms(rs,fs,ss)
@@ -337,7 +351,7 @@ def main():
   if n%10==0: print("SCAN_PROGRESS",n,"/",len(repos))
  # Save learned terms with frequency and example repository provenance.
  ks["keywords"]=[{"keyword":w,"count":ks["_counts"][w],"examples":ks["_examples"][w]} for w in sorted(ks["_counts"],key=lambda z:ks["_counts"][z],reverse=True)[:500]]
- for o in (rs,fs,ss): o.pop("_index",None)
+ for o in (rs,fs,ss,qs): o.pop("_index",None)
  ks.pop("_counts",None); ks.pop("_examples",None)
  save("repositories.json",rs); save("playlist_files.json",fs); save("streams_unverified.json",ss); save("quarantine.json",qs); save("learned_keywords.json",ks)
  print("DISCOVERY_COMPLETE","repositories",len(rs["repositories"]),"playlist_files",len(fs["playlist_files"]),"unverified_streams",len(ss["streams"]),"quarantine",len(qs["items"]),"learned_keywords",len(ks["keywords"]))
