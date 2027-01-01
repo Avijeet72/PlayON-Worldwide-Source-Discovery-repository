@@ -24,14 +24,14 @@ BASE_TERMS = [
  "USA IPTV", "UK IPTV", "Canada IPTV", "Australia IPTV", "UAE IPTV",
  "Germany IPTV", "France IPTV", "Japan IPTV", "South Korea IPTV",
  "Indonesia IPTV", "Malaysia IPTV", "Pakistan IPTV", "Nepal IPTV",
- "Sri Lanka IPTV", "Africa IPTV", "Latin America IPTV", "worldwide tv playlist"
+ "Sri Lanka IPTV", "Africa IPTV", "Latin America IPTV", "worldwide tv playlist", "iptv-org", "free iptv m3u", "public m3u playlist", "github iptv playlist", "live tv m3u", "m3u8 channels", "iptv channels list", "open source iptv", "public live tv streams", "tv playlist repository", "iptv m3u github", "streaming playlist m3u8", "free-to-air m3u", "worldwide m3u playlist", "radio tv m3u playlist"
 ]
 PLAYLIST_EXT = (".m3u", ".m3u8", ".json", ".txt", ".yaml", ".yml")
 DOC_EXT = (".md", ".rst")
 ADULT = re.compile(r"\b(adult|xxx|porn|hentai|erotic|18\+|18plus|nsfw)\b", re.I)
 SECRET_KEY = re.compile(r"(token|auth|apikey|api_key|password|passwd|secret|session|cookie|signature|^sig$)", re.I)
 URL_RE = re.compile(r"https?://[^\s<>\x22']+", re.I)
-STOP = set("the and for with from playlist playlists repository repositories source sources channel channels live public github gitlab codeberg bitbucket iptv m3u m3u8 tv json raw main master branch update updated auto".split())
+STOP = set("the and for with from playlist playlists repository repositories source sources channel channels live public github gitlab codeberg bitbucket iptv m3u m3u8 tv json raw main master branch update updated auto extinf tvg logo jpg jpeg png webp video images upload poster storage wikipedia wikimedia test fake epg".split())
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept": "application/vnd.github+json"})
 LAST_CALL = {}
@@ -112,6 +112,8 @@ def add_repo(store, host, full, url, branch, description="", hint="", seed=False
  if idx is None:
   obj={"id":key,"host":host,"full_name":full,"url":url,"default_branch":branch or "main",
        "description":(description or "")[:500],"country_hint":hint,"seed_source":bool(seed),
+       "discovery_query":hint if not seed else "PlayON seed config",
+       "discovery_status":"seed" if seed else "candidate",
        "first_seen":now(),"last_seen":now(),"scan_status":"discovered"}
   store["_index"][key]=len(store["repositories"]); store["repositories"].append(obj)
  else:
@@ -164,8 +166,8 @@ def learn_terms(rs, fs, ss):
  # Keep useful multiword queries; combine learned tokens with domain terms.
  terms=list(BASE_TERMS)
  for w in learned:
-  if len(terms)>=45: break
-  if w not in ("http","https","www","com"): terms.append(w+" IPTV")
+  if len(terms)>=60: break
+  if w not in ("http","https","www","com") and len(w)>=4: terms.append("\""+w+"\" IPTV playlist")
  return terms, learned
 
 def rotating_terms(terms, state, key, count):
@@ -177,7 +179,7 @@ def rotating_terms(terms, state, key, count):
 
 def discover_github(rs, terms, state):
  used=0
- for term in rotating_terms(terms,state,"github_cursor",5):
+ for term in rotating_terms(terms,state,"github_cursor",8):
   d=request("https://api.github.com/search/repositories",{"q":term+" in:name,description,readme","sort":"updated","order":"desc","per_page":30,"page":1})
   used+=1
   if not isinstance(d,dict): continue
@@ -330,6 +332,7 @@ def main():
  for o,k in ((rs,"repositories"),(fs,"playlist_files"),(ss,"streams"),(qs,"items")):
   o["_index"]={x["id"]:i for i,x in enumerate(o[k]) if x.get("id")}
  add_seed_repositories(rs)
+ before_discovery_ids={x["id"] for x in rs["repositories"]}
  terms,learned=learn_terms(rs,fs,ss)
  print("LEARNED_KEYWORDS",",".join(learned[:35]))
  print("DISCOVERY_TERMS",len(terms))
@@ -337,15 +340,20 @@ def main():
  try: state=json.loads(state_path.read_text(encoding="utf-8"))
  except Exception: state={"schema_version":1}
  discover_github(rs,terms,state); discover_gitlab(rs,terms,state); discover_codeberg(rs,terms,state); discover_bitbucket(rs,terms,state)
+ new_repo_ids={x["id"] for x in rs["repositories"] if x["id"] not in before_discovery_ids}
  save("search_state.json",state)
- # Oldest/never-scanned first. A capped batch gives every saved repo eventual coverage.
- repos=sorted(rs["repositories"],key=lambda x:(x.get("last_scanned",""),x.get("first_seen","")))[:MAX_REPOS_TO_SCAN]
+ # Prioritize unscanned non-seed candidates so new discoveries are inspected promptly.
+ repos=sorted(rs["repositories"],key=lambda x:(bool(x.get("last_scanned")),bool(x.get("seed_source")),x.get("last_scanned") or x.get("first_seen","")))[:MAX_REPOS_TO_SCAN]
  print("REPOSITORY_DATABASE",len(rs["repositories"]),"SCANNING_THIS_RUN",len(repos))
  for n,repo in enumerate(repos,1):
   try:
    files=tree_files(repo)
    for f in files: scan(repo,f,fs,ss,qs,ks)
-   repo["last_scanned"]=now(); repo["scan_status"]="scanned"; repo["playlist_file_count"]=len(files); repo.pop("last_error",None)
+   repo["last_scanned"]=now(); repo["scan_status"]="scanned"
+   playlist_count=sum(1 for z in files if z["path"].lower().endswith(PLAYLIST_EXT))
+   repo["playlist_file_count"]=playlist_count; repo["indexed_file_count"]=len(files)
+   repo["discovery_status"]="playlist_found" if playlist_count else ("docs_only" if files else "no_playlist_found")
+   repo.pop("last_error",None)
   except Exception as e:
    repo["scan_status"]="error"; repo["last_error"]=str(e)[:250]
   if n%10==0: print("SCAN_PROGRESS",n,"/",len(repos))
@@ -354,6 +362,17 @@ def main():
  for o in (rs,fs,ss,qs): o.pop("_index",None)
  ks.pop("_counts",None); ks.pop("_examples",None)
  save("repositories.json",rs); save("playlist_files.json",fs); save("streams_unverified.json",ss); save("quarantine.json",qs); save("learned_keywords.json",ks)
+ new_repo_count=len(new_repo_ids)
+ seed_count=sum(1 for x in rs["repositories"] if x.get("seed_source"))
+ content_verified=sum(1 for x in rs["repositories"] if x.get("discovery_status")=="playlist_found")
+ report={"generated_at":now(),"repository_total":len(rs["repositories"]),"seed_repositories":seed_count,
+  "new_repositories_this_run":new_repo_count,"new_non_seed_total":len(rs["repositories"])-seed_count,
+  "repositories_with_playlist_evidence":content_verified,"repositories_scanned_this_run":len(repos),
+  "playlist_files_total":len(fs["playlist_files"]),"unverified_streams_total":len(ss["streams"]),
+  "quarantine_total":len(qs["items"]),"learned_keywords_total":len(ks["keywords"]),
+  "active_publication":False,"note":"Repository search results are candidates until playlist-file evidence is found."}
+ save("discovery_report.json",report)
+ print("DISCOVERY_REPORT",json.dumps(report,ensure_ascii=False))
  print("DISCOVERY_COMPLETE","repositories",len(rs["repositories"]),"playlist_files",len(fs["playlist_files"]),"unverified_streams",len(ss["streams"]),"quarantine",len(qs["items"]),"learned_keywords",len(ks["keywords"]))
  print("SAFETY: nothing is auto-published to PlayON Active.")
 if __name__=="__main__": main()
