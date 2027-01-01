@@ -312,7 +312,7 @@ def main():
  DATA.mkdir(exist_ok=True)
  rs=load("repositories.json","repositories"); fs=load("playlist_files.json","playlist_files")
  ss=load("streams_unverified.json","streams"); qs=load("quarantine.json","items")
- ks={"schema_version":1,"keywords":[]}
+ ks={"schema_version":1,"keywords":[],"_counts":Counter(),"_examples":{}}
  for o,k in ((rs,"repositories"),(fs,"playlist_files"),(ss,"streams")):
   o["_index"]={x["id"]:i for i,x in enumerate(o[k]) if x.get("id")}
  add_seed_repositories(rs)
