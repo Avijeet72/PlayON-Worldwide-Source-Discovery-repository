@@ -292,6 +292,7 @@ def add_quarantine(qs, item):
   qs["items"][idx].update(item)
 
 def scan(repo, f, fs, ss, qs, ks):
+ global NEW_STREAMS_THIS_RUN
  path=f["path"]; fid=hashlib.sha256((repo["id"]+":"+path).encode()).hexdigest()
  obj={"id":fid,"repository_id":repo["id"],"host":repo["host"],"repository":repo["full_name"],"path":path,"url":f["url"],"last_seen":now(),"status":"indexed"}
  if fid in fs["_index"]: fs["playlist_files"][fs["_index"][fid]].update(obj)
@@ -316,7 +317,6 @@ def scan(repo, f, fs, ss, qs, ks):
    sid=hashlib.sha256(raw.encode()).hexdigest()
    if sid in ss["_index"]: ss["streams"][ss["_index"][sid]]["last_seen"]=now()
    elif NEW_STREAMS_THIS_RUN < MAX_NEW_STREAMS_PER_RUN:
-    global NEW_STREAMS_THIS_RUN
     NEW_STREAMS_THIS_RUN += 1
     ss["_index"][sid]=len(ss["streams"])
     ss["streams"].append({"id":sid,"url":raw,"repository_id":repo["id"],"repository":repo["full_name"],"host":repo["host"],"playlist_file":path,"extinf":label,"first_seen":now(),"last_seen":now(),"review_status":"unverified","playback_tested":False,"rights_verified":False,"country_hint":repo.get("country_hint","")})
