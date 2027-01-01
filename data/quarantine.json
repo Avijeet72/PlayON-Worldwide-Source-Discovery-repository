@@ -58525,9 +58525,9 @@
       "id": "db248955fb2fe681fd30b15a7f016ec13592ca9b264f49ac96c66ae91b6bf3f2",
       "reason": "secret_parameter",
       "url": "https://d3bxvshzgfq6in.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8a0c583l9gryw/feed/samsung/streams/SUPERTOONS_EN/master.m3u8? [REDACTED]",
-      "repository": "Zaman-Topu/Ip-tv-Collection",
-      "file": "FINAL_IPTV_DEAD.m3u",
-      "checked_at": "2027-01-01T04:42:12+00:00"
+      "repository": "oaatiq/tv-playlist",
+      "file": "sources/world_fr_en.m3u",
+      "checked_at": "2027-01-01T19:53:04+00:00"
     },
     {
       "id": "413dd48512d3c7b0d34d09268e88506fd1c7e96dc242edbde5bf227e905dec15",
@@ -222236,7 +222236,7 @@
       "url": "http://localhost:9881/",
       "repository": "jaywcjlove/awesome-mac",
       "file": ".github/workflows/ci.yml",
-      "checked_at": "2027-01-01T06:58:13+00:00"
+      "checked_at": "2027-01-01T19:52:28+00:00"
     },
     {
       "id": "114178203a6368635dbeb339f02bad2f249c56cb5603f173c58ddf08a86c5d2e",
@@ -222413,6 +222413,846 @@
       "repository": "MasonMorr19/BashTat-Palace",
       "file": "docs/offline-midi-studio-and-ai-runtimes.md",
       "checked_at": "2027-01-01T07:00:17+00:00"
+    },
+    {
+      "id": "2dcb13adde698e4695927b78e70354e111fdf97cca826650ab5e7de7e7946bc7",
+      "reason": "invalid_or_credentials",
+      "url": "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git",
+      "repository": "majed6222/isp-tv-android",
+      "file": ".github/workflows/youtube-links.yml",
+      "checked_at": "2027-01-01T19:52:32+00:00"
+    },
+    {
+      "id": "35545c1e7e33bc16995817bd6bbe4f7810254958dd634e2d47dd778218680433",
+      "reason": "private_ip",
+      "url": "http://10.16.100.244/livetv.php",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "7f5f43fb18cbbc7fc2f8515e1ff4ccba81544d6e009cde82a0f2b038727fc222",
+      "reason": "private_ip",
+      "url": "http://10.233.233.12",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "5cd6ea4416cb58a6336049ffb41a7ad0e20869963e20375d01e7b8bfca28e860",
+      "reason": "private_ip",
+      "url": "http://10.6.6.2/",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "eb540df2e569de360c0694c29f8934a09f1adc5cfe28a4ccda20720c35fbf18e",
+      "reason": "private_ip",
+      "url": "http://172.16.29.28",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "019cf774eaeb4aaf0c8727c5a37dabd56c581ed52d621d994f81dd1d908d473c",
+      "reason": "private_ip",
+      "url": "http://172.16.50.2",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "18c777f2aea957b4a4752cfa572db27ed16a9c9deef73df80914c3c34a42d446",
+      "reason": "private_ip",
+      "url": "http://172.16.50.22",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "4d8f27c94cab87fe280ec4ee364f959e17d72f5ca556ce5c474f7c89095fa064",
+      "reason": "private_ip",
+      "url": "http://172.20.1.1",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "339062a52b5c4b11137100ea35af9ac2ffaeb8c46e7f955b8898cd56ad224a18",
+      "reason": "private_ip",
+      "url": "http://172.21.22.2/",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "0fa0a375178eda4618e8ec940c76130a93177314a1188cb4708f3ebbd619dcdb",
+      "reason": "private_ip",
+      "url": "http://172.21.22.3/",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "093e2024287224d307e7bb75132eb098f14f7b71e2532e99e574c3a548d316b8",
+      "reason": "private_ip",
+      "url": "http://172.27.27.27:8080",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "68c57c0c9e9c2b2479df0af2ccf6e9b7ab80d6c7f5f8e5e78380a91ec134176e",
+      "reason": "private_ip",
+      "url": "http://172.27.27.3",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "adfa03fda0c0ffdf5c4524da39a9e0e007e5b4fb1abd4fcc20e7212a737d919b",
+      "reason": "private_ip",
+      "url": "http://172.27.27.85",
+      "repository": "majed6222/isp-tv-android",
+      "file": "app/src/main/assets/bdix_live.txt",
+      "checked_at": "2027-01-01T19:52:33+00:00"
+    },
+    {
+      "id": "9fca62da5a8f09ff6a85126d1b4aaccba2a0af34415da7fddbc022133f5c8d8b",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:4173/connect.html",
+      "repository": "JudahDigitalBanking/THOCI-TV",
+      "file": ".github/workflows/thoci-connect-browser-tests.yml",
+      "checked_at": "2027-01-01T19:52:37+00:00"
+    },
+    {
+      "id": "99b606e27a09cb85315c120b30f5e7461e481b54c8ea2f63e6041b39d140c365",
+      "reason": "local_host",
+      "url": "http://localhost:8081/play/`",
+      "repository": "bcroner/GenerativeGaming",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:52:48+00:00"
+    },
+    {
+      "id": "964251f07f160fa69602977fea10a9f5d1443b5a04fd61478e2802ccfaf5b7d4",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:11434/api/generate`.",
+      "repository": "bcroner/GenerativeGaming",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:52:48+00:00"
+    },
+    {
+      "id": "1b892162cd703da38701273aebdbe4617165ac0584d61681557b4b6be4587eeb",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:53682/callback`",
+      "repository": "Vhierly/Streambert-RS",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:52:50+00:00"
+    },
+    {
+      "id": "e5bbaa5c200d71497223c00c7cf0672b2dd7da41669a3e552a065a5daba591f3",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:",
+      "repository": "keithah/coax",
+      "file": "HISTORY.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "fd275aefe0f6bfae30c40648533290bd0cffde1cea7671c09b0a8c7ca0b60f77",
+      "reason": "local_host",
+      "url": "http://localhost:*`",
+      "repository": "Vhierly/Streambert-RS",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-01T19:52:49+00:00"
+    },
+    {
+      "id": "31701ec020f675354c2c8eea258f5e540b7a1c1d9a3d822fd0106c624772c256",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:53682/callback`",
+      "repository": "Vhierly/Streambert-RS",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:52:50+00:00"
+    },
+    {
+      "id": "03f61a6953009d2d5dff1d261d8ec97c1b426d5d29ec7abd97890f7324570169",
+      "reason": "local_host",
+      "url": "http://localhost:1420",
+      "repository": "Vhierly/Streambert-RS",
+      "file": "apps/desktop/src-tauri/tauri.conf.json",
+      "checked_at": "2027-01-01T19:52:52+00:00"
+    },
+    {
+      "id": "e859e47618ccbced32e6c77832f1606808050f5f892dac09a6419f1f1d2af0fb",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:*",
+      "repository": "Vhierly/Streambert-RS",
+      "file": "apps/desktop/src-tauri/tauri.conf.json",
+      "checked_at": "2027-01-01T19:52:52+00:00"
+    },
+    {
+      "id": "b5045f7e8c2b614174eab10c65d54b835dc3dc694fde50a8186620a0e2adc7dd",
+      "reason": "invalid_or_credentials",
+      "url": "https://oaatiq:$T@github.com",
+      "repository": "oaatiq/tv-playlist",
+      "file": "RUNBOOK.md",
+      "checked_at": "2027-01-01T19:53:02+00:00"
+    },
+    {
+      "id": "f0ef3ab75b47d8a14e5cbba6786482a8c5d65d46ec1d584dd9eabac15978eacf",
+      "reason": "secret_parameter",
+      "url": "https://d37aiu112stb78.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-l64mdrsnz9wn3/feed/samsung/streams/SUPERTOONS_FR/master.m3u8? [REDACTED]",
+      "repository": "oaatiq/tv-playlist",
+      "file": "sources/world_fr_en.m3u",
+      "checked_at": "2027-01-01T19:53:04+00:00"
+    },
+    {
+      "id": "7c0f7e5d8ebae2ee019583cebe9667d24f8fd0c6c600debd6a06052f1cd21067",
+      "reason": "secret_parameter",
+      "url": "https://d20nkt2y8cvy1j.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ilxbxjcocfp5z/live/newid_346/samsung_tvplus/index.m3u8? [REDACTED]",
+      "repository": "oaatiq/tv-playlist",
+      "file": "sources/world_fr_en.m3u",
+      "checked_at": "2027-01-01T19:53:04+00:00"
+    },
+    {
+      "id": "c01fac942805dc8f0f8c8875b5af80b0ee5aa016134b85ced6693911c7a4b796",
+      "reason": "secret_parameter",
+      "url": "https://ads.its-newid.net/api/manifest.m3u8? [REDACTED]",
+      "repository": "oaatiq/tv-playlist",
+      "file": "sources/world_fr_en.m3u",
+      "checked_at": "2027-01-01T19:53:04+00:00"
+    },
+    {
+      "id": "9a9b6dc8e83c2e2156526ffb5f0a7db58efbec667d04ad918ad639b7c2d32569",
+      "reason": "secret_parameter",
+      "url": "https://ads.its-newid.net/api/manifest.m3u8? [REDACTED]",
+      "repository": "oaatiq/tv-playlist",
+      "file": "sources/world_fr_en.m3u",
+      "checked_at": "2027-01-01T19:53:04+00:00"
+    },
+    {
+      "id": "3a15c43c03bcb785057b4f0477bcb8316bf594f10a5a7b32f01d46671ab866d7",
+      "reason": "local_host",
+      "url": "http://localhost:4321/`)",
+      "repository": "LuisAhumadaMartens/Lux",
+      "file": "CONTRIBUTING.md",
+      "checked_at": "2027-01-01T19:53:16+00:00"
+    },
+    {
+      "id": "9b8d1b55d0b3a715dfc61a745b82e2cf0cfe4d0fc5d90d9d77e0a44a45ae9cd3",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:…/manifest.mpd`",
+      "repository": "LuisAhumadaMartens/Lux",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:53:17+00:00"
+    },
+    {
+      "id": "e00c4895a1cc8701caa8e47d11f41a6598434b2e94f9b95382c5bb7d8f4ab2f4",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:…/index.m3u8`",
+      "repository": "LuisAhumadaMartens/Lux",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:53:17+00:00"
+    },
+    {
+      "id": "24cfb9bac604673d08712c21dac80eaf46627d2f1885bdc0738913973369f6a0",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:…/master.m3u8`",
+      "repository": "LuisAhumadaMartens/Lux",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:53:17+00:00"
+    },
+    {
+      "id": "fd5dffde80aec91202e519db47bd9a377763de38f3f37b4fe239088ca896f5f0",
+      "reason": "private_ip",
+      "url": "http://192.168.1.1:5140/playlist.m3u`),",
+      "repository": "vesaaa/vstv",
+      "file": "README.en.md",
+      "checked_at": "2027-01-01T19:54:40+00:00"
+    },
+    {
+      "id": "6a3927d726067f09f9b5c19c121493a63d7c2d6660ecbee0c9cc26522d071080",
+      "reason": "private_ip",
+      "url": "http://192.168.1.1:5140/playlist.m3u`），也可以用「自动添加」找到。",
+      "repository": "vesaaa/vstv",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:54:40+00:00"
+    },
+    {
+      "id": "48236c48e8a61f697540f2aefabfc92fe87c359bcf55c22fb60b647c8605ce2c",
+      "reason": "private_ip",
+      "url": "http://192.168.1.1:5140/playlist.m3u",
+      "repository": "vesaaa/vstv",
+      "file": "docs/04-sources.md",
+      "checked_at": "2027-01-01T19:54:41+00:00"
+    },
+    {
+      "id": "fbc235757634ae7d42aaf0dd7e45043f70d0df1f1085b525a7a733a3c99e51ec",
+      "reason": "invalid_or_credentials",
+      "url": "http://用户名:密码@example.com/iptv/live.m3u",
+      "repository": "vesaaa/vstv",
+      "file": "docs/04-sources.md",
+      "checked_at": "2027-01-01T19:54:41+00:00"
+    },
+    {
+      "id": "0a21960c7a6b016f15621965ae9dcd90fe731a0d7961ab2bf95da8ed91d3e72e",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1/s/9e3779b1",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "dist/v1.7.0-自检报告.md",
+      "checked_at": "2027-01-01T19:55:01+00:00"
+    },
+    {
+      "id": "21bd828020e9f7b144bb61cc9a3618f52257aee75838f0ccf025c4dd7129e869",
+      "reason": "secret_parameter",
+      "url": "http://101.66.198.154:9901/tsfile/live/0001_1.m3u8? [REDACTED]",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "dist/v1.5.0-自检报告.md",
+      "checked_at": "2027-01-01T19:55:00+00:00"
+    },
+    {
+      "id": "d96ec8eb50dd45d7e1cccc43b859b1d89ce3bb84702d34aa15d4cf6a006c873b",
+      "reason": "secret_parameter",
+      "url": "https://a.com/live.m3u8? [REDACTED]",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "dist/v1.5.0-自检报告.md",
+      "checked_at": "2027-01-01T19:55:00+00:00"
+    },
+    {
+      "id": "fb56559793507560a86f304d313cd5755301b9b596d72b91a06ff0638bb01099",
+      "reason": "private_ip",
+      "url": "https://127.0.0.1:9978/proxy? [REDACTED]",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/box.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "ead60d7164e7dcabfd0904da9523d2a8e75a375f1870de8cae107cf4af4aaae3",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:9978/proxy? [REDACTED]",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "75dcf3f0b1ea0471fe5c5a37b69b64b01b50e9dc6a8552574f55c13f8fd281bc",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:9978/proxy? [REDACTED]",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "533c6680270df6dafdd20a708a6bc3c7b817a4640ef9459eba39729570b5c1fc",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "9793f147ca32aedb46cf88ee9a110bf36b5f37c6a689499c8a1a9daaac3d5861",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:9978/file/TVBox/token.txt",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "ae4c32b99ee5c1857eca8a290e975db9cce498f1dc3332128310d95a7cada384",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:9978/file/TVBox/quark.txt",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "25c3f70c880cc8c9d2f4024986bd876081de032365d48924c1ad20ceb806e5af",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:35457/tv.m3u",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "c36b867c59b9c6704c3c692667d793c122c6a586ecfce5b188c735f221d3dfaf",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:35457/bililive.m3u",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "dacfd0a68b8bee9bc3294491f4ecdd7b27f62490f1e87ca450bb0ae11eabcd97",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:35457/huyayqk.m3u",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "c08bf89f20203110862cd180a2fa2440677a6875e223f6188d7d7e555c6b4ffc",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:35457/douyuyqk.m3u",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "16fe7d7961d6096f4afb0d4d89f618677743b3b15e301a49f223eb4dd7a4c659",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:35457/yylunbo.m3u",
+      "repository": "MIX77Q/tvbox-ios",
+      "file": "research/config1.json",
+      "checked_at": "2027-01-01T19:55:09+00:00"
+    },
+    {
+      "id": "30ec0bd9e27148cac7e43bf5170f2a70bff57194a76d08be607fcc178da2fbd5",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/713571/live_7734200_bs_1348183_1500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "449b3a4f494d6ef34b056a86660e862cc0b3f78753c5e07f79b35277fe23ac79",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/713571/live_7734200_bs_1348183_1500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "2b379500919e3296daf1c559e604a9695adef08ef521fbb717756ae516887c82",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/614377/live_tyq9w_S9VH4Y2_4mrcc_2500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "7d55be8a18ba7eda921d58e5910970eae1157b89ab162b9ea728ceffc7e406fb",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/614377/live_tyq9w_S9VH4Y2_4mrcc_2500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "e79465df249d6c44884830ace818c51e8cf3bdd28ebc1b9c2a765f04c6d2d398",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/864363/live_xkq6wb_SLa5UJB_hmaj4_2500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "e4c544b458bb09ba78dce357f6fc619889ecdb383978a08beadf7a4b39bec65d",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/864363/live_xkq6wb_SLa5UJB_hmaj4_2500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "183cd16744e3fad1bf09687021b4bc1df32a6cb83fb388a32dee4ec6ccff14b7",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/186603/live_a2vlpg_Syxh6qv_1wik.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "677f6320306d2288f782e62656185ec00420f3b7d435e260ee0216c82cdfc907",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/186603/live_a2vlpg_Syxh6qv_1wik.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "ba3d65ef03d10d244e5e0bb800b01daca76187013c80f83e7b98896932143fed",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/674457/live_50330530_9967701_1500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "448fd47d1102beb9dc590f6bf2cc3cb1cfc71346c62725bb6b0300fc692ba210",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/674457/live_50330530_9967701_1500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "d7f74d1f6f62549a3d6bbf610ef37b57c8e3ae26a85a393afc92ab033e6957ae",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/805167/live_8fx31k_SrZZCjB_zzxz5_2500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "be94c80ecd79d18ee57928db0c8807b65b06ed0566bc7f7819f6f152e1a1c2bd",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/805167/live_8fx31k_SrZZCjB_zzxz5_2500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "1bb19fca5804669ac2309990814e6311a390958e09e803fd910e281c337f1995",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/853701/live_2yfupx_Sfqut1P_38qji_2500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "d22ba001ba42a447ba364cee5ebc75f509fefb759c7d19c25c67adc733f60788",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/853701/live_2yfupx_Sfqut1P_38qji_2500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "e171a07a75326e475c7fd038517cc06f97ad3c4c8a6479578de39c0156b567f1",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/665466/live_25d10z_SdWzPNC_5gxax_2500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "ed61775026a5d1daa2b3bf258a1a27f58548dd92e463ceb23aa595503a60647c",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/665466/live_25d10z_SdWzPNC_5gxax_2500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "5596843c4698303b16fc4929beeb4cf7cf3f8e60a8c97c58159d8ad1285bce4d",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/619778/live_7j2h7m_S93OLQ6_ukvw1_2500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "27949d61d4b038eb16a2c63994a9da8a616df5ac45e75c2ef890755909543fe5",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha05.bilivideo.com/live-bvc/619778/live_7j2h7m_S93OLQ6_ukvw1_2500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "5c408f92310d72dcc742a993a52de26a6d6fde3652b630ce276a314045f402a1",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/611829/live_77r6iz_SCykPfi_ho85i_2500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "0058e687f5c4cb5245128f950f9038f45a759bd92b3ae1b472fa7c91dcda42b8",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/611829/live_77r6iz_SCykPfi_ho85i_2500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "9308b513603a1b2c548d0b19ca03349c5a7525936201464bb1bbd2a526e055e2",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/899699/live_9yt6v5_ScthUa2_1a8c1w_2500.m3u8? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "b75cee27016fa2767eb8803fe7e08c3d55a601cc6acca026ff302a8fdd223824",
+      "reason": "possibly_ephemeral",
+      "url": "https://d1--ov-gotcha07.bilivideo.com/live-bvc/899699/live_9yt6v5_ScthUa2_1a8c1w_2500.flv? [REDACTED]",
+      "repository": "fjt272033067/lpl-tv",
+      "file": "tools/probe-final-state.report.json",
+      "checked_at": "2027-01-01T19:56:38+00:00"
+    },
+    {
+      "id": "195b52d427f4e6d1874da7d87e6b93db29071f128701ca5d31a20952ea33592b",
+      "reason": "invalid_or_credentials",
+      "url": "https://,",
+      "repository": "haritejakoduri/godl",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:40+00:00"
+    },
+    {
+      "id": "0bc3c2f13ccd1516eaa022809224b72ea843ff27809ff70e7a79601ab77727a7",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8080/",
+      "repository": "haritejakoduri/godl",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:40+00:00"
+    },
+    {
+      "id": "b16a90103c96d300bc9f13f72f27e032262a39a6782017c21d3657a602deb79a",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8080/dav/)",
+      "repository": "haritejakoduri/godl",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:40+00:00"
+    },
+    {
+      "id": "c568d8b3af415ad0f0e57c7e376d4fc34cb647306daa101f52eb2542c37b2f7f",
+      "reason": "private_ip",
+      "url": "http://192.168.1.42:8080/",
+      "repository": "haritejakoduri/godl",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:40+00:00"
+    },
+    {
+      "id": "dc1c0dca0c092f47eed05d92231419c2ebfc358511ee2bcdd08b81896e34219f",
+      "reason": "private_ip",
+      "url": "http://192.168.1.42:8080/dav/)",
+      "repository": "haritejakoduri/godl",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:40+00:00"
+    },
+    {
+      "id": "e01aa8196594af738b1fde1bfe40b257d49f256d13c0f34b2920d071cbd4593c",
+      "reason": "private_ip",
+      "url": "http://10.0.0.5:8080/",
+      "repository": "haritejakoduri/godl",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:40+00:00"
+    },
+    {
+      "id": "76f85b96f9071f156a185ecd2b247a18cd0d9b7425e7fd581178e9131d68c008",
+      "reason": "private_ip",
+      "url": "http://10.0.0.5:8080/dav/)",
+      "repository": "haritejakoduri/godl",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:40+00:00"
+    },
+    {
+      "id": "6fede867009d573560033e4cc7c32986be2162a8466bc1a3ce74e8887f9e644a",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1/*",
+      "repository": "haritejakoduri/godl",
+      "file": "extension/manifest.json",
+      "checked_at": "2027-01-01T19:56:41+00:00"
+    },
+    {
+      "id": "4dc6f15f7bfc468a7edf29159e71e563166b62ccdabfe00eb6f3eeaeb2f48104",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:*;",
+      "repository": "haritejakoduri/godl",
+      "file": "extension/manifest.json",
+      "checked_at": "2027-01-01T19:56:41+00:00"
+    },
+    {
+      "id": "4b847a5fb8741adc13cd6b5c424fba7e7293c680dbe9b86f97105d26d0e5995f",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:7780/healthz",
+      "repository": "keithah/coax",
+      "file": ".github/workflows/image.yml",
+      "checked_at": "2027-01-01T19:56:47+00:00"
+    },
+    {
+      "id": "1a52b25d224fd9eff420e03562600d3ab0e76f59393ac5586fc5e62b4c5c34ef",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:7780/",
+      "repository": "keithah/coax",
+      "file": ".github/workflows/image.yml",
+      "checked_at": "2027-01-01T19:56:47+00:00"
+    },
+    {
+      "id": "97951f1e2c8760f05be396b81e871c04a42b5456763a2414e09f054d6d6af69a",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:7780/api/config",
+      "repository": "keithah/coax",
+      "file": ".github/workflows/image.yml",
+      "checked_at": "2027-01-01T19:56:47+00:00"
+    },
+    {
+      "id": "f208989e40396a6c9005912cb27397ebd53bc89dea5056cf6cedf06b3799f659",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:7780/api/version",
+      "repository": "keithah/coax",
+      "file": ".github/workflows/image.yml",
+      "checked_at": "2027-01-01T19:56:47+00:00"
+    },
+    {
+      "id": "a97df296511a26d08c7b66d46a5ae0352374123eadb92f2f85fc8d8483740c6b",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:7781`",
+      "repository": "keithah/coax",
+      "file": "docs/superpowers/specs/2026-12-08-remote-access-design.md",
+      "checked_at": "2027-01-01T19:57:04+00:00"
+    },
+    {
+      "id": "067df607444ed297fc306ef861df01d66392097fe90884bbd8be99ba0cba78e3",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:36400`.",
+      "repository": "keithah/coax",
+      "file": "HISTORY.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "77d78e7b11bbf581d82ab71630a3ca127e19a6a2d4ba9204dc9659f4187eda5e",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:9191`)",
+      "repository": "keithah/coax",
+      "file": "HISTORY.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "a74184c050c003f5716f5c1f42bdf2ab50b8632cdaaa7d9c7cbde1822ab6600c",
+      "reason": "invalid_or_credentials",
+      "url": "http:///`,",
+      "repository": "keithah/coax",
+      "file": "HISTORY.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "eecd21e86331ba51c5cdd70ad8d8f3e040d053844cebd255d7cb5d78436e1515",
+      "reason": "private_ip",
+      "url": "http://192.168.1.50:7780`",
+      "repository": "keithah/coax",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "ce098d1cdde2038a4639e80d22d716732436624f560d6bb9dcce9461f18d930a",
+      "reason": "private_ip",
+      "url": "http://192.168.1.60:8089`.",
+      "repository": "keithah/coax",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "9b906f41ed0a177e7f746608ff143fc19c6e41ef7a6ec5a0e7c48a03db403ca5",
+      "reason": "private_ip",
+      "url": "http://192.168.1.60:5523`.",
+      "repository": "keithah/coax",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "b28d0adf027b4a4264fd32f186fa8c5ba471e5df87d7738514aeb3d3a1614383",
+      "reason": "private_ip",
+      "url": "http://192.168.1.50:8096`)",
+      "repository": "keithah/coax",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "74e9fc8ac8077b4aeb64c4fc3ca6150ae244980a8fabec40fc55fa160a635e27",
+      "reason": "private_ip",
+      "url": "http://192.168.1.50:8096`),",
+      "repository": "keithah/coax",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "76574027d8490589c8c07f336788e0ae669739d405028266f00b6c4c194c385c",
+      "reason": "private_ip",
+      "url": "http://192.168.1.50:7780`:",
+      "repository": "keithah/coax",
+      "file": "README.md",
+      "checked_at": "2027-01-01T19:56:49+00:00"
+    },
+    {
+      "id": "ee22e339c941dea2ef8731b08fc25d350a50c861ca26c7a6a06c8b6d30f4324a",
+      "reason": "local_host",
+      "url": "http://coax.local:7780",
+      "repository": "keithah/coax",
+      "file": "docs/client-api/openapi.yaml",
+      "checked_at": "2027-01-01T19:56:53+00:00"
+    },
+    {
+      "id": "cb2c3a61af3dfa3bd9528b212774a09eeab08381c90025934f701fb20902c1c4",
+      "reason": "local_host",
+      "url": "http://fc.local:5523",
+      "repository": "keithah/coax",
+      "file": "docs/superpowers/plans/2026-12-03-fastchannels-provider.md",
+      "checked_at": "2027-01-01T19:56:54+00:00"
+    },
+    {
+      "id": "76c7e1e41939007832231814c080a9b2714bdbe1fb47058f6f7266495ffb5453",
+      "reason": "private_ip",
+      "url": "http://192.168.1.60:5523`;",
+      "repository": "keithah/coax",
+      "file": "docs/superpowers/plans/2026-12-03-fastchannels-provider.md",
+      "checked_at": "2027-01-01T19:56:54+00:00"
+    },
+    {
+      "id": "3c65cc25f1b8db28bf8c13c93eaeec7dec2220f6c69031fa86c1151e5eca973f",
+      "reason": "secret_parameter",
+      "url": "http://h/xmltv.php? [REDACTED]",
+      "repository": "keithah/coax",
+      "file": "docs/superpowers/plans/2026-12-06-guide-page.md",
+      "checked_at": "2027-01-01T19:56:55+00:00"
+    },
+    {
+      "id": "87d145d00993db3f6bc33610de3153538e7bba29a7611ff2b836ba64804efdb8",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:7781`).",
+      "repository": "keithah/coax",
+      "file": "docs/superpowers/plans/2026-12-08-remote-access.md",
+      "checked_at": "2027-01-01T19:56:56+00:00"
+    },
+    {
+      "id": "2ad60747f998d3fbc593bfeb53e979f69f7a9f066c343a4d0747902f8759d415",
+      "reason": "private_ip",
+      "url": "http://192.168.1.60:5523`)",
+      "repository": "keithah/coax",
+      "file": "docs/superpowers/specs/2026-12-03-fastchannels-provider-design.md",
+      "checked_at": "2027-01-01T19:57:02+00:00"
+    },
+    {
+      "id": "8d71e4efdf423b12ed5e9136e4f4df23dea96c2baaafb6eaa0400601366b63a9",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:7781`;",
+      "repository": "keithah/coax",
+      "file": "docs/superpowers/specs/2026-12-08-remote-access-design.md",
+      "checked_at": "2027-01-01T19:57:04+00:00"
+    },
+    {
+      "id": "a60c5efb7ff54f0e45ee805bef649a19958f2017a5cab3d6b2238f7e5e2046d1",
+      "reason": "secret_parameter",
+      "url": "https://8.8.8.8/master.m3u8? [REDACTED]",
+      "repository": "keithah/coax",
+      "file": "tests/fixtures/clientapi/drm-manifest.json",
+      "checked_at": "2027-01-01T19:57:11+00:00"
+    },
+    {
+      "id": "6e9812b68996f0fd0e66fdb1736076f862b320b2075048928dac3abf9590a10b",
+      "reason": "local_host",
+      "url": "http://fc.local:5523/play/fox_tve/fox_sports_fox.m3u8",
+      "repository": "keithah/coax",
+      "file": "tests/fixtures/providers/fc_m3u.m3u",
+      "checked_at": "2027-01-01T19:57:27+00:00"
+    },
+    {
+      "id": "77355a120de9296779cddb54ec05f7bb29245200cfbb2a2b2a770ed9c0db298a",
+      "reason": "local_host",
+      "url": "http://fc.local:5523/play/localnow/4E1C5BF2-27C3-4D8F-A9B1-2D0E35C1A8F3.m3u8",
+      "repository": "keithah/coax",
+      "file": "tests/fixtures/providers/fc_m3u.m3u",
+      "checked_at": "2027-01-01T19:57:27+00:00"
+    },
+    {
+      "id": "05f2fe796fe9cc528d0654b0568f00940296ac8328f132e10b7950699dc48f8a",
+      "reason": "local_host",
+      "url": "http://fc.local:5523/play/fubo/88001.m3u8",
+      "repository": "keithah/coax",
+      "file": "tests/fixtures/providers/fc_m3u.m3u",
+      "checked_at": "2027-01-01T19:57:27+00:00"
     }
   ]
 }
