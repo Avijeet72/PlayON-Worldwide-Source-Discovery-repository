@@ -8501,33 +8501,33 @@
       "id": "f2c5d9e581a2365178bfa71cb9627265853c3b6823aa436176f211f10da32835",
       "reason": "adult_metadata",
       "url": "http://45.130.161.15:8000/play/a01u/index.m3u8",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "data/sources/src-iptv-org-entertainment.m3u",
-      "checked_at": "2027-01-01T04:55:56+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "94a3a8a8140464b168a5c4e056cfed4983dee1290b82e1bd015917095331a2d5",
       "reason": "secret_parameter",
       "url": "https://cl-2.backend.energeek.cl/bkp/egretroweb/index.m3u8? [REDACTED]",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "playlists/live/country/cl/kids.m3u",
-      "checked_at": "2027-01-01T04:57:29+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "11a7a1e23241b853ac69a6d0571c865ebae1b52fbb336c2e25b35bab0546be4c",
       "reason": "secret_parameter",
       "url": "https://cl-2.backend.energeek.cl/bkp/egfan/mobile/index.m3u8? [REDACTED]",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "playlists/live/country/cl/kids.m3u",
-      "checked_at": "2027-01-01T04:57:29+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "3cb5c3638711dbef17cdd5b27e43944146fb89586ee26402e2ef12849fe33af5",
       "reason": "secret_parameter",
       "url": "https://cl-2.backend.energeek.cl/bkp/egradio/mobile/index.m3u8? [REDACTED]",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "playlists/live/country/cl/music.m3u",
-      "checked_at": "2027-01-01T04:57:30+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "0b8b7b20e859d6347e9242e271f63a0c2180371ca2aab1c78f88077f15f2ca9d",
@@ -8541,17 +8541,17 @@
       "id": "a2048bdccbc2fe4f327e8f10b9777ad4dcd8560c45f4889f7f4b8b625b78e767",
       "reason": "secret_parameter",
       "url": "https://backend.energeek.cl/webtv/egretroweb/index.m3u8? [REDACTED]",
-      "repository": "iptv-org/iptv",
-      "file": "streams/cl.m3u",
-      "checked_at": "2027-01-01T04:42:45+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "1dcddc288b223b1493309c4dd73d70d4e6f18641d06e2cdfa8820f54e337a02f",
       "reason": "secret_parameter",
       "url": "https://backend.energeek.cl/webtv/egradioweb/index.m3u8? [REDACTED]",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "data/channels/music.json",
-      "checked_at": "2027-01-01T04:55:49+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "a4af899d962d335a62d7627892ada8ead8e82a914c66b5f2f5d9bc4df4e1f20f",
@@ -109580,9 +109580,9 @@
       "id": "e98a62ef23bb46bea5e086b0550bd084e6b7d4217855a1b596ebf80939adfd6a",
       "reason": "invalid_or_credentials",
       "url": "https://...",
-      "repository": "sferhah/boxdeck",
-      "file": "plugin/BoxDeck/lang/uk.json",
-      "checked_at": "2027-01-01T05:03:50+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": ".claude/skills/new-source/SKILL.md",
+      "checked_at": "2027-01-02T06:11:45+00:00"
     },
     {
       "id": "691c2be288bdbcc712554e767b132b0fb284b446653fde8b9f7e65ab692fac35",
@@ -115988,9 +115988,9 @@
       "id": "8aa368da41d9d99e182e1d1d76ca5531002b98daf14de695e4a2d12fa8340b86",
       "reason": "secret_parameter",
       "url": "http://136.158.97.2:6610/001/2/ch00000090990000001112/manifest.mpd? [REDACTED]",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "playlists/live/az/t/10.m3u",
-      "checked_at": "2027-01-01T04:56:51+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "6f25de983b51217f0e73000b0efdbe87fef5ce18ebe73b8c014e8ff1cb78da5b",
@@ -118700,9 +118700,9 @@
       "id": "915c602345a87cb6a7407cc6ad9b3007f93dea6933fdd523ddf7a8515f6b217c",
       "reason": "adult_metadata",
       "url": "https://turnerlive.warnermediacdn.com/hls/live/2023183/aseast/noslate/VIDEO_1_5128000.m3u8",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "data/sources/src-iptv-org-entertainment.m3u",
-      "checked_at": "2027-01-01T04:55:56+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "ca766ea32a118d525204486848460b32e7cd8a8af8c89dea2c53e0771f281515",
@@ -118820,9 +118820,9 @@
       "id": "5ef4e835567249f66eed95507c326a87a461d9533a8b6525f9b04c253fa01f7b",
       "reason": "adult_metadata",
       "url": "https://turnerlive.warnermediacdn.com/hls/live/2023185/aswest/noslate/VIDEO_1_5128000.m3u8",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "data/sources/src-iptv-org-entertainment.m3u",
-      "checked_at": "2027-01-01T04:55:56+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "b73dba97bdba9262a40a1f9452e11cc1ed0afc35473bb90a35b64c4e1c59fcde",
@@ -131812,9 +131812,9 @@
       "id": "67d6892f14e2159daa35bd40c02e2bd3c3a3936ef2fa9f37d2770f8225fd9e27",
       "reason": "secret_parameter",
       "url": "https://backend.energeek.cl/webtv/egfanweb/index.m3u8? [REDACTED]",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "data/channels/kids.json",
-      "checked_at": "2027-01-01T04:55:47+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "5b294059032bb3e98021fd8053eb45107d151a0992aeaf5842fef4172616046f",
@@ -132100,9 +132100,9 @@
       "id": "61d9f2c638b2bf01c1ecd2061dc617a3a52655c057ad0a4ddcdef07764262cc7",
       "reason": "private_ip",
       "url": "http://192.168.1.36:8080/canal.m3u8",
-      "repository": "ruman12-code/YuhanaTV-Streaming",
-      "file": "data/sources/src-iptv-org-series.m3u",
-      "checked_at": "2027-01-01T04:56:00+00:00"
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
     },
     {
       "id": "273b77e5a3da6d46aa2931df4a9ad1fd550701424fc41b2ab4ee3536b196861b",
@@ -222130,9 +222130,9 @@
       "id": "102f6cccee7c7331df91abcac8e9719163b2d8fdae2a6682ce6bb7f10ef5753f",
       "reason": "private_ip",
       "url": "http://127.0.0.1:8080`",
-      "repository": "DestinyMusic/DestinyTgPortal",
-      "file": "README.md",
-      "checked_at": "2027-01-01T06:57:16+00:00"
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/CODE_HEALTH_AUDIT_2027-01-01.md",
+      "checked_at": "2027-01-02T06:10:57+00:00"
     },
     {
       "id": "7bfc103a34648190f4129858fc8162114a2d58206c47218ecbfd4730cd78febf",
@@ -222236,7 +222236,7 @@
       "url": "http://localhost:9881/",
       "repository": "jaywcjlove/awesome-mac",
       "file": ".github/workflows/ci.yml",
-      "checked_at": "2027-01-01T19:52:28+00:00"
+      "checked_at": "2027-01-02T06:10:41+00:00"
     },
     {
       "id": "114178203a6368635dbeb339f02bad2f249c56cb5603f173c58ddf08a86c5d2e",
@@ -222554,9 +222554,9 @@
       "id": "e5bbaa5c200d71497223c00c7cf0672b2dd7da41669a3e552a065a5daba591f3",
       "reason": "private_ip",
       "url": "http://127.0.0.1:",
-      "repository": "keithah/coax",
-      "file": "HISTORY.md",
-      "checked_at": "2027-01-01T19:56:49+00:00"
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/DANMAKU.md",
+      "checked_at": "2027-01-02T06:10:57+00:00"
     },
     {
       "id": "fd275aefe0f6bfae30c40648533290bd0cffde1cea7671c09b0a8c7ca0b60f77",
@@ -223253,6 +223253,558 @@
       "repository": "keithah/coax",
       "file": "tests/fixtures/providers/fc_m3u.m3u",
       "checked_at": "2027-01-01T19:57:27+00:00"
+    },
+    {
+      "id": "1a43aa1a0f202962d9e25aff64e29971b15d7e2dd88e83c8ece9285a347e2eec",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:5666，用户把飞牛媒体端口改成非标准端口时这些内部请求会失败。现统一改走插件接管的",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-02T06:10:55+00:00"
+    },
+    {
+      "id": "12317036ee7badb1b861bfb0ad49b546d34507848a4ab16de288e14922a89439",
+      "reason": "local_host",
+      "url": "http://localhost/v/online-admin",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/ADMIN_UI_DESIGN.md",
+      "checked_at": "2027-01-02T06:10:56+00:00"
+    },
+    {
+      "id": "c1209fafd4a258816bb3be5540ecc1ebecd268dc6511c7a57d9ec7ece3dcdd69",
+      "reason": "private_ip",
+      "url": "http://192.168.1.10:19321`）。",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/DANMAKU.md",
+      "checked_at": "2027-01-02T06:10:57+00:00"
+    },
+    {
+      "id": "a4ebe5ae4d5f2aec73cc4fa1bb77b5038ba6bea11d755c990a2731fe29d99dd8",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8787`",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/HONGGUO_CORE.md",
+      "checked_at": "2027-01-02T06:10:57+00:00"
+    },
+    {
+      "id": "839016ef276e99e65ac1f70d753d6d452f8044d4bdae3659e1a238dca1c0dfb2",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8787/health",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/HONGGUO_CORE.md",
+      "checked_at": "2027-01-02T06:10:57+00:00"
+    },
+    {
+      "id": "0940a84735f441ff04e9994dd9044a29befc2d296d19997389595221405cc986",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8787/api/home? [REDACTED]",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/HONGGUO_CORE.md",
+      "checked_at": "2027-01-02T06:10:57+00:00"
+    },
+    {
+      "id": "79a12a1b70900d04c060218ddb55f2bcae1bd807685e56a569c1abbe9afba531",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8787/stream? [REDACTED]",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/HONGGUO_CORE.md",
+      "checked_at": "2027-01-02T06:10:57+00:00"
+    },
+    {
+      "id": "66f3eae4fab46d2e5816771e45c951649492fc8969775eaed7435b7a9930bb93",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:18821/s/hongguo_web/play/",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/HONGGUO_CORE.md",
+      "checked_at": "2027-01-02T06:10:57+00:00"
+    },
+    {
+      "id": "063651c67f09cc5454f7151b73bbe812d74278b728cd487498bbf4133edbae4a",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8787/api/tc/",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "docs/HONGGUO_CORE.md",
+      "checked_at": "2027-01-02T06:10:57+00:00"
+    },
+    {
+      "id": "e57ca86129281fbaecf67aa0bfd46fb419259498cbd886bf9ee13179ef5b0dc8",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:5666`，用户把飞牛媒体端口改成非标准端口时这些内部请求会失败。现统一改走插件接管的",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "moo.json",
+      "checked_at": "2027-01-02T06:11:00+00:00"
+    },
+    {
+      "id": "628be10f84fdf733cf9a89f29d5860f3d0eb5717e9aafbf6d6fbedf822f32580",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8000/",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "proxy/assets/hongguo-web/core/README.md",
+      "checked_at": "2027-01-02T06:11:01+00:00"
+    },
+    {
+      "id": "71ccd3b2dec20d7edced512446c67a1c42a8b318ae4e2e9114c5c7bf19915e28",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8000`",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "proxy/assets/hongguo-web/core/README.md",
+      "checked_at": "2027-01-02T06:11:01+00:00"
+    },
+    {
+      "id": "aa16ff7e2b0f232683ac07ab71cae001e26697c68de5eb5f9f5e7e3cc94b0842",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8000/download/task",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "proxy/assets/hongguo-web/core/README.md",
+      "checked_at": "2027-01-02T06:11:01+00:00"
+    },
+    {
+      "id": "37b2ae3af3f20b5c0b0966fba899a333958525007aa7db446abb13b6c77fce68",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8000/download/task? [REDACTED]",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "proxy/assets/hongguo-web/core/README.md",
+      "checked_at": "2027-01-02T06:11:01+00:00"
+    },
+    {
+      "id": "e3a91cc04b568eac4ae45a7c98176801e6556cf787d8dd35998a0fe4f1aceccc",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8000/rank? [REDACTED]",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "proxy/assets/hongguo-web/core/README.md",
+      "checked_at": "2027-01-02T06:11:01+00:00"
+    },
+    {
+      "id": "df790ebe59f497e55aa9a3c4a81ed32915a2dc47315c346abbe9afcdd3e4b29f",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8000/health",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "proxy/assets/hongguo-web/core/README.md",
+      "checked_at": "2027-01-02T06:11:01+00:00"
+    },
+    {
+      "id": "5e4a74d52a88986b703e76a375bb82432eb36400f1196d57efa55f52b9f88db9",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8000/stream? [REDACTED]",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "proxy/assets/hongguo-web/core/README.md",
+      "checked_at": "2027-01-02T06:11:01+00:00"
+    },
+    {
+      "id": "42d75fe50611019a71886495ac4bc5ba1eefd1aab80ca649ffe59650d067f305",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8000/stream? [REDACTED]",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "proxy/assets/hongguo-web/core/README.md",
+      "checked_at": "2027-01-02T06:11:01+00:00"
+    },
+    {
+      "id": "5a8783066d9a96ff767094939d249d58dcbe681e2899990ed4658e440fd826ee",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8000/share/resolve",
+      "repository": "yujian0815/fnmedia-ext",
+      "file": "proxy/assets/hongguo-web/core/README.md",
+      "checked_at": "2027-01-02T06:11:01+00:00"
+    },
+    {
+      "id": "fb9d686842cfac36a5e0c184e0dc4e7c75d57d78d2a4ab8647959c92fece5fea",
+      "reason": "local_host",
+      "url": "http://localhost:8118`)",
+      "repository": "euzu/tuliprox",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-02T06:11:09+00:00"
+    },
+    {
+      "id": "08723d2ca11e83a40c006f5c9abf8350a0c2440321eb4bdfd20fb8e7923ddb52",
+      "reason": "local_host",
+      "url": "http://localhost:3001/xmltv.php? [REDACTED]",
+      "repository": "euzu/tuliprox",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-02T06:11:09+00:00"
+    },
+    {
+      "id": "55280431359f6867cf2d1707baff3fee912b4b7df4f413d2956a155f7c2cf8e6",
+      "reason": "local_host",
+      "url": "http://localhost:3001/xmltv.php? [REDACTED]",
+      "repository": "euzu/tuliprox",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-02T06:11:09+00:00"
+    },
+    {
+      "id": "59bbc8e152ba6c729abf7d1fcd2da0fbdd3ce09f9b28a61835c4b3230109afdb",
+      "reason": "local_host",
+      "url": "http://localhost:3001/xmltv.php? [REDACTED]",
+      "repository": "euzu/tuliprox",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-02T06:11:09+00:00"
+    },
+    {
+      "id": "9ea063875138f5592ef4e0b8557191bccefebff07a3e5fa8f3739014bc127414",
+      "reason": "invalid_or_credentials",
+      "url": "http://user:password@ip:port/lineup.json",
+      "repository": "euzu/tuliprox",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-02T06:11:09+00:00"
+    },
+    {
+      "id": "fe11ee474531fbd5b9f9b84609ceef242796466246b017bb7e87c9634541af21",
+      "reason": "secret_parameter",
+      "url": "http://my_provider_1.com:80/get_php? [REDACTED]",
+      "repository": "euzu/tuliprox",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-02T06:11:09+00:00"
+    },
+    {
+      "id": "673ff8dd7a2bafef2e17b285ecfdeae36840f273bdd39e9599c8d357ccab8b8a",
+      "reason": "secret_parameter",
+      "url": "http://my_provider_2.com:8080/get_php? [REDACTED]",
+      "repository": "euzu/tuliprox",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-02T06:11:09+00:00"
+    },
+    {
+      "id": "d5b5124510d57680dc015bf49b9c4d673fb7027af2d8778952b92af9d68ad54c",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:8080/health",
+      "repository": "euzu/tuliprox",
+      "file": "docker/container-templates/crowdsec/docker-compose.yml",
+      "checked_at": "2027-01-02T06:11:17+00:00"
+    },
+    {
+      "id": "07ade7778782248f93db40a8096dbafa8b184cbe90dc6e7a14797257bf40e227",
+      "reason": "local_host",
+      "url": "http://localhost:8901",
+      "repository": "euzu/tuliprox",
+      "file": "docs/src/api/tuliprox-integration-api.openapi.yaml",
+      "checked_at": "2027-01-02T06:11:26+00:00"
+    },
+    {
+      "id": "86063ff88f0b1b18626120a169775f16c549844ff706dbd8ed090eeaf7a11e88",
+      "reason": "local_host",
+      "url": "http://localhost:8901/live/alice/secretpassword/1001.ts",
+      "repository": "euzu/tuliprox",
+      "file": "docs/src/api/tuliprox-integration-api.openapi.yaml",
+      "checked_at": "2027-01-02T06:11:26+00:00"
+    },
+    {
+      "id": "e29ea23e02516cba43ecc8137b0e9f2f3f40969dacc135421ef48e8fbc5bdc34",
+      "reason": "local_host",
+      "url": "https://gotify.local",
+      "repository": "euzu/tuliprox",
+      "file": "docs/src/configuration/config.md",
+      "checked_at": "2027-01-02T06:11:27+00:00"
+    },
+    {
+      "id": "aae7e448773afaa6e4b56c2ff4db49f32567f5e30b55dbdfe3753e74b28f05fe",
+      "reason": "local_host",
+      "url": "https://my-api.local/alert",
+      "repository": "euzu/tuliprox",
+      "file": "docs/src/configuration/config.md",
+      "checked_at": "2027-01-02T06:11:27+00:00"
+    },
+    {
+      "id": "60d40494abdba2ff33629a7c2efbda448b18a6e657108a54cc4404e34abf57a4",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/631a1d95d3d77c082535e614/linear/hls/pa/event/JjLHWng5QNWc7M5qn_9ZqQ/stream/93150ac1-e0d8-4bda-9f2d-bcdb5095fbb3:MRN2/variant/ebfbbaf52319c33a4ba32b35a34b0a19/bandwidth/5134800.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/mega2-live.m3u8",
+      "checked_at": "2027-01-02T06:12:12+00:00"
+    },
+    {
+      "id": "4bc972ac268f7a6d32f5265a3eb82f4dac68bf153377533fad5d7f65a93ad9b7",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/631a1d95d3d77c082535e614/linear/hls/pa/event/JjLHWng5QNWc7M5qn_9ZqQ/stream/93150ac1-e0d8-4bda-9f2d-bcdb5095fbb3:MRN2/variant/26716ddd1f275fcfa8d221b2409c48cb/bandwidth/1004520.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/mega2-live.m3u8",
+      "checked_at": "2027-01-02T06:12:12+00:00"
+    },
+    {
+      "id": "ef3fcf971e64f38f7852cfe2d2386234c398f1c342aab1b70414998c4925b646",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/631a1d95d3d77c082535e614/linear/hls/pa/event/JjLHWng5QNWc7M5qn_9ZqQ/stream/93150ac1-e0d8-4bda-9f2d-bcdb5095fbb3:MRN2/variant/3a932bec5562e84f2fcc1fc90353e592/bandwidth/1304160.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/mega2-live.m3u8",
+      "checked_at": "2027-01-02T06:12:12+00:00"
+    },
+    {
+      "id": "38f0d64b80aeccb74d60808cf5dae6407f0334bc272f1a73443dd4ae242cf4b8",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/631a1d95d3d77c082535e614/linear/hls/pa/event/JjLHWng5QNWc7M5qn_9ZqQ/stream/93150ac1-e0d8-4bda-9f2d-bcdb5095fbb3:MRN2/variant/3930e030a74ea1d97556cde60af30a0b/bandwidth/2537920.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/mega2-live.m3u8",
+      "checked_at": "2027-01-02T06:12:12+00:00"
+    },
+    {
+      "id": "97088803e8c50b39f87bdd45b940dd16c4e6d2f70705df950c934425310b7e41",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/561430ae330428c223687e1e/linear/hls/pa/event/gMTfZO3XQTaa1D8xz5aWaw/stream/0fb42c75-e942-4b4e-8781-a62417495987:DLS/variant/c928b95219f5a4b8635ec6cc682992b0/bandwidth/5778300.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/meganoticias-live.m3u8",
+      "checked_at": "2027-01-02T06:12:13+00:00"
+    },
+    {
+      "id": "7463607b9cc3479feb00a16ba605f6f58438c59d31871fcf46cc109f4541d5b1",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/561430ae330428c223687e1e/linear/hls/pa/event/gMTfZO3XQTaa1D8xz5aWaw/stream/0fb42c75-e942-4b4e-8781-a62417495987:DLS/variant/01614a69bd95ff22b8634ca8e40834f7/bandwidth/1120350.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/meganoticias-live.m3u8",
+      "checked_at": "2027-01-02T06:12:13+00:00"
+    },
+    {
+      "id": "734863ec62e78b2e4b8446b9a69336d978ff9ad99b33618be5bfb163641ce085",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/561430ae330428c223687e1e/linear/hls/pa/event/gMTfZO3XQTaa1D8xz5aWaw/stream/0fb42c75-e942-4b4e-8781-a62417495987:DLS/variant/d9a7310a31e4402fb9dfe5fd4cd78090/bandwidth/1493800.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/meganoticias-live.m3u8",
+      "checked_at": "2027-01-02T06:12:13+00:00"
+    },
+    {
+      "id": "6ff919a3ef388396a008e4d1d36b5b671e94b3a6993d9e434df6e15696d27904",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/561430ae330428c223687e1e/linear/hls/pa/event/gMTfZO3XQTaa1D8xz5aWaw/stream/0fb42c75-e942-4b4e-8781-a62417495987:DLS/variant/dab4573f1f72b7d5861f3110bd283105/bandwidth/2959550.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/meganoticias-live.m3u8",
+      "checked_at": "2027-01-02T06:12:13+00:00"
+    },
+    {
+      "id": "12bb90cf5c82d2542254fd3077dc91d7d126bd12d5a4635f896f5749a257a93c",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/56f97fc0b9bb39786b04a3b0/linear/hls/pa/event/R9a9FLkOSaCtg0KhENFO4g/stream/8a164bf9-a990-4ca4-9fa6-7e9471842a9c:TUL/variant/852c7c36cb29a053804362fb49433bb7/bandwidth/2800105.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/megatiempo-live.m3u8",
+      "checked_at": "2027-01-02T06:12:15+00:00"
+    },
+    {
+      "id": "c678e689010e4859755962efe2aacde033269fdbb8808a1a100dfaa2877b6645",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/56f97fc0b9bb39786b04a3b0/linear/hls/pa/event/R9a9FLkOSaCtg0KhENFO4g/stream/8a164bf9-a990-4ca4-9fa6-7e9471842a9c:TUL/variant/94618207feb2864e5f0c9e011675ad9f/bandwidth/644499.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/megatiempo-live.m3u8",
+      "checked_at": "2027-01-02T06:12:15+00:00"
+    },
+    {
+      "id": "c3edede243d9e49bfe77c0c95c8e1563eb7730c068e1bb418fcbce2fa77055a0",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/56f97fc0b9bb39786b04a3b0/linear/hls/pa/event/R9a9FLkOSaCtg0KhENFO4g/stream/8a164bf9-a990-4ca4-9fa6-7e9471842a9c:TUL/variant/189ef2e4644cea3f96f63a506f946c77/bandwidth/1075620.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/megatiempo-live.m3u8",
+      "checked_at": "2027-01-02T06:12:15+00:00"
+    },
+    {
+      "id": "960987a029a7aaf88bef99ce1c0320a6e99a4051c052ea6d6dca027a163b34dc",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/56f97fc0b9bb39786b04a3b0/linear/hls/pa/event/R9a9FLkOSaCtg0KhENFO4g/stream/8a164bf9-a990-4ca4-9fa6-7e9471842a9c:TUL/variant/0861d3343ccabea480ef5f76d639a812/bandwidth/1722301.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/megatiempo-live.m3u8",
+      "checked_at": "2027-01-02T06:12:15+00:00"
+    },
+    {
+      "id": "e02e2c4d8e0b8defa374ec80eda2b2344b11e5fd69d0bd5ab632bfe266595489",
+      "reason": "secret_parameter",
+      "url": "https://cl-2.backend.energeek.cl/bkp/egfanweb/index.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
+    },
+    {
+      "id": "decc00809e8bd7361132f5d972bcc102275d1d23f4950c8115daff4edbf5c589",
+      "reason": "secret_parameter",
+      "url": "https://cl-2.backend.energeek.cl/bkp/egradioweb/index.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
+    },
+    {
+      "id": "6ebd005046588ecc307c5e703189fb67d809a64585753d68aa107a4afdc09450",
+      "reason": "secret_parameter",
+      "url": "https://backend.energeek.cl/webtv/egretro/mobile/index.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/playlist.m3u",
+      "checked_at": "2027-01-02T06:12:16+00:00"
+    },
+    {
+      "id": "32d4d20654ee352aa2ad19f1d3f169b7829fd143602c0aa81024ea33c39dc005",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/57a498c4d7b86d600e5461cb/linear/hls/pa/event/-4KOuBUDTUaXhzNVqMNjsQ/stream/7aac3c9c-267f-4afa-be02-c16df8bb2f24:CHS/variant/49e4e3357769f767a77d01bfee2f5d9b/bandwidth/5090800.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/tvn-live.m3u8",
+      "checked_at": "2027-01-02T06:12:17+00:00"
+    },
+    {
+      "id": "cec4706ad07bf6e518b5e96b4819534c46dfedbd390ffd50a8ad86342fac9df2",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/57a498c4d7b86d600e5461cb/linear/hls/pa/event/-4KOuBUDTUaXhzNVqMNjsQ/stream/7aac3c9c-267f-4afa-be02-c16df8bb2f24:CHS/variant/4d794324a1301ee960199244c47a9048/bandwidth/1240800.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/tvn-live.m3u8",
+      "checked_at": "2027-01-02T06:12:17+00:00"
+    },
+    {
+      "id": "c0583532edbc4ff13bb241d502105d88ab4b3a969b8de80c4d1c2d1de9062d82",
+      "reason": "secret_parameter",
+      "url": "http://iptv.lan/cdn/live-stream-gdai/57a498c4d7b86d600e5461cb/linear/hls/pa/event/-4KOuBUDTUaXhzNVqMNjsQ/stream/7aac3c9c-267f-4afa-be02-c16df8bb2f24:CHS/variant/a873ea3c5c96841001972eab75294aab/bandwidth/2890800.m3u8? [REDACTED]",
+      "repository": "fparrav/mi-iptv",
+      "file": "output/tvn-live.m3u8",
+      "checked_at": "2027-01-02T06:12:17+00:00"
+    },
+    {
+      "id": "f1de9e489ba88cb15968b97f40f59e8ef0da5ca03ad1f37fc13a2aa45a2512a9",
+      "reason": "local_host",
+      "url": "http://localhost:3000",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": ".claude/skills/angular-developer/references/environment-configuration.md",
+      "checked_at": "2027-01-02T06:14:50+00:00"
+    },
+    {
+      "id": "65781fac0270cc381c155548f3aaf7f899f7e3a0b947739a18fc5e82e145a9ad",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:4321`,",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": ".claude/skills/creating-issues-viewer/SKILL.md",
+      "checked_at": "2027-01-02T06:15:01+00:00"
+    },
+    {
+      "id": "1d48b63276573cc16ce636ea0b22d5786132b0671d7e1141ed2d6ba15a668d03",
+      "reason": "local_host",
+      "url": "http://localhost:4200`.",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": "AGENTS.md",
+      "checked_at": "2027-01-02T06:15:15+00:00"
+    },
+    {
+      "id": "dd750610fbac470811e089d46b3fdb8b25c0066f119ac51061e29882432d8ebe",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:4321`.",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": "AGENTS.md",
+      "checked_at": "2027-01-02T06:15:15+00:00"
+    },
+    {
+      "id": "cd3e2e6ae153eb9ae2296bce87958575cd19645c07f20d6bb7450b9449ec7828",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:4300/`,",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": "AGENTS.md",
+      "checked_at": "2027-01-02T06:15:15+00:00"
+    },
+    {
+      "id": "9ee12c997b52b28b708f93be0f25bd940b8431ab6b42a634752914b77c10a63a",
+      "reason": "local_host",
+      "url": "http://localhost:4200",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": "README.md",
+      "checked_at": "2027-01-02T06:15:16+00:00"
+    },
+    {
+      "id": "ab8d833d23266de108e6deb84bbba24ff2c7077794b89e94666e8bb79506d0a6",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:4321",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": "README.md",
+      "checked_at": "2027-01-02T06:15:16+00:00"
+    },
+    {
+      "id": "3885d7a6cef420402bcdb600aeab7fa5140cb7e2427f0840049dc088451a13fe",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:4300/? [REDACTED]",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": "docs/design-rounds/live-runners/README.md",
+      "checked_at": "2027-01-02T06:15:30+00:00"
+    },
+    {
+      "id": "985f0a619e952af82cf7fe3bc5566ae02f816735eb85b0144bbe7dc53fa0daa0",
+      "reason": "local_host",
+      "url": "http://localhost:4200`",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": "docs/detailed-designs/platform/structure-the-workspace/README.md",
+      "checked_at": "2027-01-02T06:15:55+00:00"
+    },
+    {
+      "id": "2af2f48c37bfcdf0394fbca5da90fe7189145843cf79383e91389002bbcf06a3",
+      "reason": "local_host",
+      "url": "http://localhost:4300`.",
+      "repository": "QuinntyneBrown/telo-run",
+      "file": "docs/detailed-designs/platform/structure-the-workspace/acceptance-tests.md",
+      "checked_at": "2027-01-02T06:15:55+00:00"
+    },
+    {
+      "id": "68ce394a581972f6cc2b47eec2d359104e1a5c535d547878f112ebe512815587",
+      "reason": "local_host",
+      "url": "http://localhost:5173/src/dev/gallery.html`,",
+      "repository": "detain/phlix-ui",
+      "file": "CHANGELOG.md",
+      "checked_at": "2027-01-02T06:16:08+00:00"
+    },
+    {
+      "id": "1444673e53d8104862c95f1886507ae79bc65ee8d078bdc518d2c12ecfe882c0",
+      "reason": "local_host",
+      "url": "http://localhost:5173/src/dev/gallery.html",
+      "repository": "detain/phlix-ui",
+      "file": "README.md",
+      "checked_at": "2027-01-02T06:16:08+00:00"
+    },
+    {
+      "id": "be3d1cbd17e509c1cd994b7b772a61948eac21c46072228b4e58c11f1a56e9f4",
+      "reason": "local_host",
+      "url": "http://localhost/`),",
+      "repository": "detain/phlix-ui",
+      "file": "performance_worklog_ui.md",
+      "checked_at": "2027-01-02T06:16:09+00:00"
+    },
+    {
+      "id": "38addc2c55cb4edec061167db01635ef8e443399edfd7fd085fc8aa50b506e2b",
+      "reason": "local_host",
+      "url": "http://localhost:8800",
+      "repository": "detain/phlix-ui",
+      "file": "src/api/test/hub-openapi.yaml",
+      "checked_at": "2027-01-02T06:16:10+00:00"
+    },
+    {
+      "id": "6b4a586895deebae3e03fcb7389bba2fb0c1f292c4e44a151c49a49062f8c4fe",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:9401/stats",
+      "repository": "Al-Ummah-Now/AlUmmahNowAndroid",
+      "file": ".github/workflows/slow-upload.yml",
+      "checked_at": "2027-01-02T06:16:52+00:00"
+    },
+    {
+      "id": "ff6ceb44dd6497ed2ec703275bfbee3b3460dcb0deb99b11e941a2976ac58ab6",
+      "reason": "private_ip",
+      "url": "http://127.0.0.1:9400",
+      "repository": "Al-Ummah-Now/AlUmmahNowAndroid",
+      "file": ".github/workflows/slow-upload.yml",
+      "checked_at": "2027-01-02T06:16:52+00:00"
+    },
+    {
+      "id": "a16951f83211b8285f7cc15b56a7493a2cb34bcc5a7323054e9391a92d27ef7f",
+      "reason": "secret_parameter",
+      "url": "https://vz-cb79844a-c5d.b-cdn.net/ddd1c77b-4833-4d75-b1ce-105a4d083480/thumbnail.jpg? [REDACTED]",
+      "repository": "Al-Ummah-Now/AlUmmahNowAndroid",
+      "file": "core-bridge/src/test/resources/fixtures/video_detail.json",
+      "checked_at": "2027-01-02T06:16:59+00:00"
+    },
+    {
+      "id": "0243663aa728f115ab2e75ae526dcf99bdea77184646efbf7a187485ce1fdf57",
+      "reason": "secret_parameter",
+      "url": "https://vz-cb79844a-c5d.b-cdn.net/0bf913f0-5e00-47e8-aa6c-d81a3add9ab0/thumbnail.jpg? [REDACTED]",
+      "repository": "Al-Ummah-Now/AlUmmahNowAndroid",
+      "file": "core-bridge/src/test/resources/fixtures/section_trending.json",
+      "checked_at": "2027-01-02T06:16:58+00:00"
+    },
+    {
+      "id": "5552da60233953f82965638d3eff7854c40b2c28adfe455601b9d01e85b39cea",
+      "reason": "secret_parameter",
+      "url": "https://vz-cb79844a-c5d.b-cdn.net/443418c1-dc70-43d9-944d-5388ab7dc4c3/thumbnail.jpg? [REDACTED]",
+      "repository": "Al-Ummah-Now/AlUmmahNowAndroid",
+      "file": "core-bridge/src/test/resources/fixtures/section_trending.json",
+      "checked_at": "2027-01-02T06:16:58+00:00"
+    },
+    {
+      "id": "b8f3ed6c0957f96a8dc4ed2ca9d1652415fda7a99593d6ace9e045a2ad128ea6",
+      "reason": "possibly_ephemeral",
+      "url": "https://sonydaimenew.akamaized.net/hls/live/2120300/Tennis_U0101/ENG/master.m3u8? [REDACTED]",
+      "repository": "tunnabri-ops/sony-liv",
+      "file": "sonyliv_playlist.m3u",
+      "checked_at": "2027-01-02T06:17:33+00:00"
     }
   ]
 }
